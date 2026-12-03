@@ -239,6 +239,31 @@ tránsito › página).
   de multas de la app (ver memoria `seo-baseline-y-plan`); el hub y las páginas 6 y 7
   ya usan la versión correcta, el generador no.
 
+## Páginas por CIUDAD (dic 2026): fotomultas en Medellín, Bogotá y Cali
+
+`/fotomultas-medellin/`, `/fotomultas-bogota/` y `/fotomultas-cali/` cuelgan del hub
+(un párrafo en su §04 y las migas Inicio › Derecho de petición › Multas de tránsito ›
+ciudad). Son la apuesta 3.6 del plan de crecimiento de dic 2026 (repo de la app,
+`_analisis/plan-crecimiento-2026-12-02.md`), en paralelo con una prueba de Ads
+acotada en Cali.
+
+- **Lo que cambia por ciudad es el TRÁMITE, no la ley:** portal de consulta, cámaras,
+  canal de la audiencia y descuentos. La ley es la del hub: cada página la cita corta
+  en «Defensas» y enlaza al hub y a las páginas 6 y 7 para el detalle.
+- **Solo fuentes de la ciudad o del Estado,** con su fecha. Cuando la misma secretaría
+  se contradice (Bogotá: el plazo para impugnar; Medellín: dos esquemas de descuento),
+  la página **muestra la contradicción** y remite a la línea oficial; no elige una.
+- **Lo no verificado no se afirma, y se dice:** el canal de la audiencia de Cali quedó
+  sin verificar (cali.gov.co daba 502) y la página remite a la Línea 195.
+- **Investigaciones en curso** (Bogotá y Cali) se citan como lo que son, nunca como
+  promesa de anulación: la defensa sigue siendo la de siempre y los plazos de la
+  persona siguen corriendo.
+- **Marcado:** `geo.region`/`geo.placename`, `Service.areaServed` de tipo `City` y
+  `data-origen="organico-fotomultas-<ciudad>"`; lo demás, como cualquier página (OG
+  propia con `tools/og.mjs`, entrada en `tools/llms.mjs`, sitemap).
+- **Al sumar otra ciudad:** el mismo esqueleto, su enlace en el párrafo del hub y en
+  el §08 de las demás ciudades, y ninguna cifra que no salga de su fuente oficial.
+
 ## Página PUERTA de un producto (19): consultar Datacrédito gratis
 
 `/consultar-datacredito-gratis/` no sirve a una plantilla: es la **puerta del

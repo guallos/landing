@@ -26,7 +26,7 @@ const GRUPOS = [
   ['Tutelas', ['/accion-de-tutela/', '/tutela-contra-eps/', '/tutela-de-pension/', '/tutela-derecho-de-peticion/', '/desacato/', '/cuanto-cuesta-una-tutela/']],
   ['Derechos de petición', ['/derecho-de-peticion/', '/derecho-de-peticion-eps/', '/cuanto-cuesta-un-derecho-de-peticion/']],
   ['Reporte en Datacrédito y hábeas data', ['/derecho-de-peticion-datacredito/', '/consultar-datacredito-gratis/', '/pague-y-sigo-reportado/', '/caducidad-reporte-datacredito/', '/suplantacion-datacredito/', '/ley-1266-de-2008/']],
-  ['Multas de tránsito', ['/multas-de-transito/', '/impugnar-comparendo/', '/prescripcion-multas-transito/']],
+  ['Multas de tránsito', ['/multas-de-transito/', '/impugnar-comparendo/', '/prescripcion-multas-transito/', '/fotomultas-medellin/', '/fotomultas-bogota/', '/fotomultas-cali/']],
   ['Laboral', ['/calculadora-laboral/', '/liquidacion-de-prestaciones-sociales/', '/liquidacion-por-despido/']],
   ['Vivienda e inmuebles', ['/vivienda/', '/contrato-de-arrendamiento-vivienda/', '/certificado-de-tradicion-y-libertad/', '/calculadora-notarial/']],
   ['Impuestos', ['/calculadora-tributaria/']],
