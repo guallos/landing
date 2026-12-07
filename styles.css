@@ -374,6 +374,7 @@ em.serif, .serif { font-family: var(--ff-serif); font-weight: 400; }
 .nav__pop .icon { grid-row: span 2; width: 22px; height: 22px; color: var(--teal); }
 .nav__pop strong { font-size: .95rem; }
 .nav__pop span { font-size: .8rem; color: var(--ink-3); }
+.nav__pop-pitch { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--rule-2); }
 
 .nav__actions { display: flex; align-items: center; gap: 8px; margin-left: 8px; }
 
@@ -475,6 +476,25 @@ em.serif, .serif { font-family: var(--ff-serif); font-weight: 400; }
 .hero__trust .icon { color: var(--teal); width: 18px; height: 18px; }
 
 /* ── RECIBO (precio transparente) ─────────────────────────────── */
+
+/* Acceso a la presentación de la herramienta (/pitch/): un informe de
+   ejemplo real, lámina por lámina, justo bajo el precio. */
+.muestra {
+  display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 12px;
+  margin-top: 18px; padding: 8px 18px 8px 8px;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--sheet); color: var(--ink); text-decoration: none;
+  transition: border-color .2s, box-shadow .25s;
+}
+.muestra:hover { border-color: var(--teal); box-shadow: var(--shadow-soft); }
+.muestra:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.muestra__ic { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--cyan); color: var(--on-cyan); }
+.muestra__ic .icon { width: 15px; height: 15px; margin-left: 2px; }
+.muestra__tx { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.muestra__tx strong { font-family: var(--ff-display); font-size: .95rem; font-weight: 700; }
+.muestra__tx small { font-size: .8rem; color: var(--ink-3); }
+.muestra__go { width: 16px; height: 16px; color: var(--teal); transition: transform .25s var(--ease); }
+.muestra:hover .muestra__go { transform: translateX(3px); }
 
 .receipt {
   position: relative;
