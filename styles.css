@@ -50,6 +50,18 @@
   src: url("/assets/fonts/manrope-800.woff2") format("woff2");
   font-weight: 800; font-style: normal; font-display: swap;
 }
+/* Plus Jakarta Sans: la letra de marca (títulos sans, botones y precios),
+   la misma de la app y de los pitches. Instancias estáticas de Google Fonts. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/plus-jakarta-sans-700.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/plus-jakarta-sans-800.woff2") format("woff2");
+  font-weight: 800; font-style: normal; font-display: swap;
+}
 @font-face {
   font-family: "DM Mono";
   src: url("/assets/fonts/dm-mono-400.woff2") format("woff2");
@@ -82,6 +94,16 @@
   font-family: "Sans Fallback"; font-weight: 600 800;
   src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
   size-adjust: 100.8%; ascent-override: 105.8%; descent-override: 29.8%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Display Fallback"; font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  size-adjust: 101.1%; ascent-override: 102.6%; descent-override: 22%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Display Fallback"; font-weight: 800;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  size-adjust: 101.9%; ascent-override: 101.9%; descent-override: 21.8%; line-gap-override: 0%;
 }
 
 /* ── TOKENS ───────────────────────────────────────────────────── */
@@ -117,6 +139,7 @@
   /* Tipografía */
   --ff-serif: "Instrument Serif", "Serif Fallback", Georgia, serif;
   --ff-sans:  "Manrope", "Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ff-display: "Plus Jakarta Sans", "Display Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ff-mono:  "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --fs-hero:  clamp(2.8rem, 1.5rem + 4.4vw, 5.25rem);
@@ -192,6 +215,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em
 button { font: inherit; color: inherit; cursor: pointer; }
 ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 strong, b { font-weight: 700; }
+h3 { font-family: var(--ff-display); }
 ::selection { background: var(--cyan); color: var(--on-cyan); }
 
 :focus-visible {
@@ -251,7 +275,7 @@ em.serif, .serif { font-family: var(--ff-serif); font-weight: 400; }
   padding: 0 1.45em;
   border-radius: 999px;
   border: 1.5px solid transparent;
-  font-family: var(--ff-sans);
+  font-family: var(--ff-display);
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -.005em;
@@ -474,7 +498,7 @@ em.serif, .serif { font-family: var(--ff-serif); font-weight: 400; }
 .receipt::after { right: -8px; clip-path: inset(0 50% 0 0); }
 .receipt__label { grid-column: 1 / -1; color: var(--ink-3); }
 .receipt__price {
-  font-family: var(--ff-sans); font-weight: 800; font-size: 2.1rem; letter-spacing: -.03em; line-height: 1;
+  font-family: var(--ff-display); font-weight: 800; font-size: 2.1rem; letter-spacing: -.03em; line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 .receipt__price small { font-size: .8rem; font-weight: 700; letter-spacing: 0; color: var(--ink-3); margin-left: 4px; }
@@ -720,10 +744,10 @@ html[data-theme="dark"] .stage-shadow { background: radial-gradient(closest-side
 }
 .index a:hover { background: var(--sheet); padding-inline: 16px; }
 .index__icon { grid-row: span 2; }
-.index__name { font-size: 1.1rem; font-weight: 700; letter-spacing: -.015em; }
+.index__name { font-family: var(--ff-display); font-size: 1.1rem; font-weight: 700; letter-spacing: -.015em; }
 .index__name .tag { margin-left: 8px; vertical-align: 2px; }
 .index__desc { grid-column: 2; font-size: var(--fs-small); color: var(--ink-2); max-width: 44em; }
-.index__price { grid-row: 1; grid-column: 3; display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.index__price { grid-row: 1; grid-column: 3; display: inline-flex; align-items: center; gap: 10px; font-family: var(--ff-display); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .index__price small { font-weight: 600; color: var(--ink-3); font-size: .78rem; }
 .index__price .icon { color: var(--ink-3); transition: transform .3s var(--ease), color .2s; }
 .index a:hover .index__price .icon { color: var(--teal); transform: translateX(3px); }
@@ -810,7 +834,7 @@ html[data-theme="dark"] .stage-shadow { background: radial-gradient(closest-side
 .step__n::before {
   content: counter(step, decimal-leading-zero);
   display: block;
-  font-family: var(--ff-sans); font-size: 1.1rem; font-weight: 800; line-height: 1; letter-spacing: -.02em;
+  font-family: var(--ff-display); font-size: 1.1rem; font-weight: 800; line-height: 1; letter-spacing: -.02em;
   color: var(--on-cyan); font-variant-numeric: tabular-nums;
 }
 .step h3 { margin-top: 20px; font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -.01em; }
@@ -845,7 +869,7 @@ html[data-theme="dark"] .stage-shadow { background: radial-gradient(closest-side
 .case h3 { font-size: 1.12rem; line-height: 1.3; letter-spacing: -.01em; }
 .case p { font-size: .94rem; color: var(--ink-2); flex: 1; }
 .case__price { display: flex; align-items: baseline; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--rule); font-size: .8rem; color: var(--ink-3); }
-.case__price b { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.case__price b { font-family: var(--ff-display); font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .case h3 .tag { margin-left: 6px; vertical-align: 3px; }
 .case .link-arrow { font-size: .94rem; }
 .case .link-arrow::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
@@ -925,7 +949,7 @@ html[data-theme="dark"] .stage-shadow { background: radial-gradient(closest-side
   gap: 8px clamp(20px, 4vw, 56px);
   padding: 22px 0 24px; border-bottom: 1px solid var(--rule);
 }
-.spec dt { font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; }
+.spec dt { font-family: var(--ff-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; }
 .spec dt small { display: block; margin-top: 4px; font-family: var(--ff-mono); font-size: .68rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
 .spec dd p { color: var(--ink-2); font-size: .97rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 0; list-style: none; }
@@ -1381,7 +1405,7 @@ html[data-theme="dark"] .closing .mono { color: #0A6E63; }
 .preview__ref { display: inline-block; margin-top: 12px; padding: 4px 8px; border-radius: 6px; background: var(--teal-wash); color: var(--teal); font-family: var(--ff-mono); font-size: .64rem; letter-spacing: .04em; }
 .preview .ln { height: 6px; margin: 7px 0; }
 .preview__lines { margin-top: 14px; }
-.preview__price { margin-top: 14px; display: flex; align-items: baseline; gap: 8px; font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; color: var(--ink); }
+.preview__price { margin-top: 14px; display: flex; align-items: baseline; gap: 8px; font-family: var(--ff-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; color: var(--ink); }
 .preview__price small { font-size: .7rem; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
 .preview__seal { position: absolute; right: -18px; bottom: -18px; width: 64px; height: 64px; rotate: -14deg; filter: drop-shadow(0 6px 6px rgba(90,24,8,.35)); }
 .preview__seal svg { width: 100%; height: 100%; }
