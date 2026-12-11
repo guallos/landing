@@ -7,7 +7,7 @@
   <meta name="description" content="Cómo Justiexpress S.A.S. trata tus datos personales según la Ley 1581 de 2012: finalidades, uso de inteligencia artificial, derechos del titular y reclamos." />
   <link rel="canonical" href="https://www.justiexpress.com/PP.html" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-  <meta name="theme-color" content="#F5F2EA" />
+  <meta name="theme-color" content="#F5F9F7" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.justiexpress.com/PP.html" />
   <meta property="og:title" content="Política de Privacidad y Datos Personales | Justiexpress" />
@@ -29,8 +29,9 @@
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-300.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin />
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css" />
   <script src="/main.js" defer></script>
@@ -85,12 +86,12 @@
   }
   </script>
 </head>
-<body>
+<body data-familia="legal">
 <!-- @partial nav -->
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="nav" id="nav">
   <div class="wrap nav__bar">
-    <a href="/" class="nav__brand" aria-label="Justiexpress · Tu Caso Legal — inicio">
+    <a href="/" class="nav__brand" aria-label="Justiexpress, Tu Caso Legal: inicio">
       <picture>
         <source type="image/webp" srcset="/assets/logo-76.webp 2x, /assets/logo-114.webp 3x" />
         <img src="/assets/logo-76.png" width="74" height="34" alt="Justiexpress · Tu Caso Legal" />
@@ -102,39 +103,39 @@
         <li><a class="nav__link" href="/derecho-de-peticion/">Petición</a></li>
         <li><a class="nav__link" href="/desacato/">Desacato</a></li>
         <li class="nav__menu" data-menu>
-          <button class="nav__link" type="button" aria-expanded="false" aria-controls="menu-calc">Calculadoras <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-chevron"/></svg></button>
+          <button class="nav__link" type="button" aria-expanded="false" aria-controls="menu-calc">Calculadoras <svg class="icon nav__chev" aria-hidden="true"><use href="/assets/icons.svg#i-chevron"/></svg></button>
           <ul class="nav__pop" id="menu-calc">
-            <li><a href="/calculadora-laboral/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-case"/></svg><strong>Laboral</strong><span>Liquidación, cesantías, prima</span></a></li>
-            <li><a href="/calculadora-tributaria/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-percent"/></svg><strong>Tributaria</strong><span>Renta F-210 y retención</span></a></li>
-            <li><a href="/calculadora-notarial/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-house"/></svg><strong>Notarial y registral</strong><span>Gastos de escritura</span></a></li>
-            <li class="nav__pop-pitch"><a href="https://chat.justiexpress.com/pitch/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-play"/></svg><strong>Míralas en acción</strong><span>Las 6 herramientas, con informes de ejemplo</span></a></li>
+            <li><a href="/calculadora-laboral/"><strong>Laboral</strong><span>Liquidación, cesantías, prima</span></a></li>
+            <li><a href="/calculadora-tributaria/"><strong>Tributaria</strong><span>Renta F-210 y retención</span></a></li>
+            <li><a href="/calculadora-notarial/"><strong>Notarial y registral</strong><span>Gastos de escritura</span></a></li>
+            <li class="nav__pop-pitch"><a href="https://chat.justiexpress.com/pitch/"><strong>Míralas en acción</strong><span>Las 6 herramientas, con informes de ejemplo</span></a></li>
           </ul>
         </li>
         <li><a class="nav__link" href="/vivienda/">Vivienda</a></li>
       </ul>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso <svg class="icon icon--go" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-      <button class="nav__burger" type="button" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span></span></button>
+      <a class="btn btn--primary btn--sm nav__go" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso</a>
+      <button class="nav__burger" type="button" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer">Menú</button>
     </div>
   </div>
   <div class="nav__drawer" id="drawer">
-    <div class="wrap">
-      <span class="mono">Documentos</span>
+    <div class="wrap nav__drawer-in">
+      <p class="nav__group">Documentos</p>
       <ul>
-        <li><a href="/accion-de-tutela/">Acción de tutela <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/derecho-de-peticion/">Derecho de petición <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/desacato/">Incidente de desacato <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
+        <li><a href="/accion-de-tutela/">Acción de tutela</a></li>
+        <li><a href="/derecho-de-peticion/">Derecho de petición</a></li>
+        <li><a href="/desacato/">Incidente de desacato</a></li>
       </ul>
-      <span class="mono">Calculadoras y vivienda</span>
+      <p class="nav__group">Calculadoras y vivienda</p>
       <ul>
-        <li><a href="/calculadora-laboral/">Calculadora laboral <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/calculadora-tributaria/">Calculadora tributaria <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/calculadora-notarial/">Calculadora notarial <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/vivienda/">Vivienda y arriendo <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="https://chat.justiexpress.com/pitch/">Las herramientas en acción <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
+        <li><a href="/calculadora-laboral/">Calculadora laboral</a></li>
+        <li><a href="/calculadora-tributaria/">Calculadora tributaria</a></li>
+        <li><a href="/calculadora-notarial/">Calculadora notarial</a></li>
+        <li><a href="/vivienda/">Vivienda y arriendo</a></li>
+        <li><a href="https://chat.justiexpress.com/pitch/">Las herramientas en acción</a></li>
       </ul>
-      <a class="btn btn--primary" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso <svg class="icon icon--go" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+      <a class="btn btn--primary" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso</a>
     </div>
   </div>
 </header>
@@ -150,15 +151,15 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <p class="eyebrow mono">Última actualización · Diciembre 2026 · versión 2026-12</p>
-      <h1 class="hero__title" id="hero-title">Política de <em>Privacidad</em></h1>
+      <h1 class="hero__title" id="hero-title">Política de Privacidad</h1>
       <p class="hero__lede">En Justiexpress S.A.S. protegemos la información personal de nuestros usuarios y tratamos sus datos de conformidad con la legislación colombiana vigente en materia de protección de datos personales.</p>
+      <p class="hero__meta">Última actualización: Diciembre 2026, versión 2026-12</p>
     </div>
   </section>
 
   <div class="wrap legal">
     <nav class="legal__toc" aria-label="Contenido del documento">
-      <p class="mono" style="color:var(--ink-3);margin-bottom:10px">Contenido</p>
+      <p class="legal__toc-t">Contenido</p>
       <ol><li><a href="#art-01">Responsable del tratamiento</a></li><li><a href="#art-02">Marco normativo aplicable</a></li><li><a href="#art-03">Información que recopilamos</a></li><li><a href="#art-04">Finalidades del tratamiento</a></li><li><a href="#art-05">Uso de inteligencia artificial</a></li><li><a href="#art-06">Autorización del titular</a></li><li><a href="#art-07">Derechos del titular</a></li><li><a href="#art-08">Procedimiento para consultas y reclamos</a></li><li><a href="#art-09">Seguridad de la información</a></li><li><a href="#art-10">Conservación de datos</a></li><li><a href="#art-11">Transferencia y transmisión internacional de datos</a></li><li><a href="#art-12">Tratamiento de datos sensibles</a></li><li><a href="#art-13">Verificador de Reporte Negativo y archivos cargados</a></li><li><a href="#art-14">Cookies, analítica y publicidad</a></li><li><a href="#art-15">Menores de edad</a></li><li><a href="#art-16">Modificaciones de esta política</a></li><li><a href="#art-17">Contacto</a></li></ol>
     </nav>
     <div class="legal__body">
@@ -167,88 +168,71 @@
         <p> El uso de nuestros servicios implica el tratamiento de información personal necesaria para prestar los servicios jurídicos y tecnológicos ofrecidos por Justiexpress S.A.S. Esta política explica qué información recopilamos, cómo la utilizamos, cuáles son tus derechos y cómo puedes ejercerlos. </p>
       </section>
         <article class="legal__art" id="art-01">
-          <p class="mono">Artículo 01</p>
-          <h2>Responsable del tratamiento</h2>
+          <h2>Artículo 01. Responsable del tratamiento</h2>
           <p> JUSTIEXPRESS S.A.S. es responsable del tratamiento de los datos personales recopilados a través de sus plataformas digitales, incluyendo: </p> <ul> <li>www.justiexpress.com</li> <li>chat.justiexpress.com</li> <li>Canales de atención digitales</li> <li>WhatsApp y otros canales de mensajería instantánea.</li> <li>Servicios jurídicos y tecnológicos asociados</li> </ul> <p> Correo de contacto: <strong>justiexpress@gmail.com</strong> </p>
         </article>
         <article class="legal__art" id="art-02">
-          <p class="mono">Artículo 02</p>
-          <h2>Marco normativo aplicable</h2>
+          <h2>Artículo 02. Marco normativo aplicable</h2>
           <p> Esta Política de Privacidad se adopta en cumplimiento de la legislación colombiana vigente sobre protección de datos personales, incluyendo: </p> <ul> <li>Artículo 15 de la Constitución Política de Colombia.</li> <li>Ley 1581 de 2012.</li> <li>Decreto 1377 de 2013.</li> <li>Decreto Único Reglamentario 1074 de 2015.</li> <li>Demás normas que modifiquen o complementen dichas disposiciones.</li> </ul>
         </article>
         <article class="legal__art" id="art-03">
-          <p class="mono">Artículo 03</p>
-          <h2>Información que recopilamos</h2>
+          <h2>Artículo 03. Información que recopilamos</h2>
           <p> Dependiendo del servicio utilizado, podremos recopilar: </p> <ul> <li>Nombres y apellidos.</li> <li>Número de identificación.</li> <li>Correo electrónico.</li> <li>Número telefónico.</li> <li>Información relacionada con consultas jurídicas.</li> <li>Información suministrada dentro del Chat Jurídico Inteligente.</li> <li> Archivos, imágenes o documentos que el usuario carga voluntariamente en la plataforma, incluidas las capturas o el PDF de su historia de crédito cuando utiliza el Verificador de Reporte Negativo. </li> <li> Información y contenido de las comunicaciones que el usuario nos envía por WhatsApp u otros canales de mensajería, incluyendo su número de contacto, su nombre y el contenido de los mensajes. </li> <li>Información de pagos y transacciones.</li> <li>Direcciones IP y datos técnicos de navegación.</li> <li>Información estadística y analítica de uso.</li> </ul>
         </article>
         <article class="legal__art" id="art-04">
-          <p class="mono">Artículo 04</p>
-          <h2>Finalidades del tratamiento</h2>
-          <p> Los datos personales podrán ser utilizados para: </p> <ul> <li>Prestar los servicios contratados.</li> <li>Generar documentos jurídicos solicitados.</li> <li>Responder consultas y solicitudes.</li> <li>Gestionar pagos y facturación.</li> <li>Mejorar la experiencia del usuario.</li> <li>Desarrollar nuevas funcionalidades tecnológicas.</li> <li>Fortalecer la seguridad de la plataforma.</li> <li>Cumplir obligaciones legales y regulatorias.</li> <li>Enviar comunicaciones relacionadas con el servicio.</li> <li> Contactar al usuario —por teléfono, WhatsApp, correo electrónico u otros canales suministrados— en relación con los trámites o documentos que haya iniciado o completado en la plataforma, incluso cuando no se haya concretado un pago, con el fin de brindarle acompañamiento, resolver sus dudas y facilitar la culminación de su trámite. </li> <li> Enviar comunicaciones comerciales, promocionales e informativas sobre nuestros productos y servicios, novedades, ofertas y descuentos, a través de correo electrónico, mensajes de texto, WhatsApp, llamadas u otros canales de contacto suministrados por el titular. </li> <li> Compartir, transmitir y/o transferir los datos personales a terceros aliados comerciales, de mercadeo o proveedores de servicios, dentro o fuera de Colombia, con propósitos comerciales, publicitarios y de mercadeo —por ejemplo, medir la efectividad de nuestros anuncios y mostrar anuncios de nuestros servicios en plataformas como Google, Facebook o Instagram, en los términos del artículo 14—, garantizando en todo caso los derechos del titular y exigiendo a dichos terceros estándares adecuados de protección. </li> </ul> <p style="margin-top:16px"> El titular podrá oponerse en cualquier momento al uso de sus datos con fines comerciales o de mercadeo y solicitar dejar de recibir este tipo de comunicaciones, escribiendo al correo de contacto indicado en esta política o utilizando la opción de cancelación de suscripción incluida en los propios mensajes. </p>
+          <h2>Artículo 04. Finalidades del tratamiento</h2>
+          <p> Los datos personales podrán ser utilizados para: </p> <ul> <li>Prestar los servicios contratados.</li> <li>Generar documentos jurídicos solicitados.</li> <li>Responder consultas y solicitudes.</li> <li>Gestionar pagos y facturación.</li> <li>Mejorar la experiencia del usuario.</li> <li>Desarrollar nuevas funcionalidades tecnológicas.</li> <li>Fortalecer la seguridad de la plataforma.</li> <li>Cumplir obligaciones legales y regulatorias.</li> <li>Enviar comunicaciones relacionadas con el servicio.</li> <li> Contactar al usuario —por teléfono, WhatsApp, correo electrónico u otros canales suministrados— en relación con los trámites o documentos que haya iniciado o completado en la plataforma, incluso cuando no se haya concretado un pago, con el fin de brindarle acompañamiento, resolver sus dudas y facilitar la culminación de su trámite. </li> <li> Enviar comunicaciones comerciales, promocionales e informativas sobre nuestros productos y servicios, novedades, ofertas y descuentos, a través de correo electrónico, mensajes de texto, WhatsApp, llamadas u otros canales de contacto suministrados por el titular. </li> <li> Compartir, transmitir y/o transferir los datos personales a terceros aliados comerciales, de mercadeo o proveedores de servicios, dentro o fuera de Colombia, con propósitos comerciales, publicitarios y de mercadeo —por ejemplo, medir la efectividad de nuestros anuncios y mostrar anuncios de nuestros servicios en plataformas como Google, Facebook o Instagram, en los términos del artículo 14—, garantizando en todo caso los derechos del titular y exigiendo a dichos terceros estándares adecuados de protección. </li> </ul> <p> El titular podrá oponerse en cualquier momento al uso de sus datos con fines comerciales o de mercadeo y solicitar dejar de recibir este tipo de comunicaciones, escribiendo al correo de contacto indicado en esta política o utilizando la opción de cancelación de suscripción incluida en los propios mensajes. </p>
         </article>
         <article class="legal__art" id="art-05">
-          <p class="mono">Artículo 05</p>
-          <h2>Uso de inteligencia artificial</h2>
+          <h2>Artículo 05. Uso de inteligencia artificial</h2>
           <p> Parte de la información suministrada por el usuario podrá ser procesada mediante sistemas de inteligencia artificial con el fin de generar respuestas, documentos, recomendaciones y análisis preliminares. </p> <p> Justiexpress implementa medidas razonables de seguridad y control para proteger dicha información. No obstante, se recomienda evitar el envío de información innecesariamente sensible cuando no sea indispensable para la prestación del servicio. </p> <p> Algunos de estos sistemas y proveedores de inteligencia artificial pueden operar o almacenar información en servidores ubicados fuera de Colombia (ver la sección de transferencia y transmisión internacional de datos). Los documentos y respuestas se generan con asistencia de inteligencia artificial y constituyen orientación general; no reemplazan la asesoría de un abogado. </p>
         </article>
         <article class="legal__art" id="art-06">
-          <p class="mono">Artículo 06</p>
-          <h2>Autorización del titular</h2>
-          <p> Al utilizar cualquiera de nuestros servicios, el usuario autoriza de manera previa, expresa e informada a Justiexpress S.A.S. para realizar el tratamiento de sus datos personales conforme a las finalidades descritas en esta política. </p> <p style="margin-top:16px"> En particular, la autorización se otorga desde el momento en que el usuario <strong>inicia el diligenciamiento de sus datos</strong> en el Chat Jurídico Inteligente o en las calculadoras legales — así se le informa mediante el aviso presentado al comenzar la recolección de datos —, sin que sea necesario completar un pago. Dicha autorización comprende, entre otras finalidades, la de contactarlo en relación con el trámite o documento que inició, para brindarle acompañamiento y facilitar su culminación. </p> <p style="margin-top:16px"> De igual forma, cuando el usuario se comunica de manera voluntaria con Justiexpress por WhatsApp, por otros canales de mensajería instantánea o por cualquier medio de contacto puesto a su disposición —incluso sin haber creado una cuenta, realizado un pago o utilizado el Chat Jurídico Inteligente—, dicha comunicación constituye una conducta inequívoca mediante la cual autoriza a Justiexpress S.A.S. a tratar los datos personales que suministre por esos medios (como su número de teléfono, su nombre y el contenido de sus mensajes) para las mismas finalidades descritas en esta política. </p> <p style="margin-top:16px"> Esta autorización se entiende otorgada en los términos del artículo 7 del Decreto 1377 de 2013. El titular conserva en todo momento los derechos previstos en esta política, incluida la posibilidad de solicitar la supresión de sus datos o de oponerse a su uso con fines comerciales o de mercadeo, según lo indicado en las secciones correspondientes. </p>
+          <h2>Artículo 06. Autorización del titular</h2>
+          <p> Al utilizar cualquiera de nuestros servicios, el usuario autoriza de manera previa, expresa e informada a Justiexpress S.A.S. para realizar el tratamiento de sus datos personales conforme a las finalidades descritas en esta política. </p> <p> En particular, la autorización se otorga desde el momento en que el usuario <strong>inicia el diligenciamiento de sus datos</strong> en el Chat Jurídico Inteligente o en las calculadoras legales — así se le informa mediante el aviso presentado al comenzar la recolección de datos —, sin que sea necesario completar un pago. Dicha autorización comprende, entre otras finalidades, la de contactarlo en relación con el trámite o documento que inició, para brindarle acompañamiento y facilitar su culminación. </p> <p> De igual forma, cuando el usuario se comunica de manera voluntaria con Justiexpress por WhatsApp, por otros canales de mensajería instantánea o por cualquier medio de contacto puesto a su disposición —incluso sin haber creado una cuenta, realizado un pago o utilizado el Chat Jurídico Inteligente—, dicha comunicación constituye una conducta inequívoca mediante la cual autoriza a Justiexpress S.A.S. a tratar los datos personales que suministre por esos medios (como su número de teléfono, su nombre y el contenido de sus mensajes) para las mismas finalidades descritas en esta política. </p> <p> Esta autorización se entiende otorgada en los términos del artículo 7 del Decreto 1377 de 2013. El titular conserva en todo momento los derechos previstos en esta política, incluida la posibilidad de solicitar la supresión de sus datos o de oponerse a su uso con fines comerciales o de mercadeo, según lo indicado en las secciones correspondientes. </p>
         </article>
         <article class="legal__art" id="art-07">
-          <p class="mono">Artículo 07</p>
-          <h2>Derechos del titular</h2>
+          <h2>Artículo 07. Derechos del titular</h2>
           <p> De conformidad con la Ley 1581 de 2012, el titular podrá: </p> <ul> <li>Conocer los datos personales almacenados.</li> <li>Solicitar actualizaciones.</li> <li>Solicitar rectificaciones.</li> <li>Solicitar prueba de la autorización otorgada.</li> <li>Revocar la autorización cuando proceda.</li> <li>Solicitar la eliminación de sus datos.</li> <li>Presentar consultas o reclamos.</li> <li> Presentar quejas ante la Superintendencia de Industria y Comercio (SIC) como autoridad de protección de datos. </li> </ul>
         </article>
         <article class="legal__art" id="art-08">
-          <p class="mono">Artículo 08</p>
-          <h2>Procedimiento para consultas y reclamos</h2>
+          <h2>Artículo 08. Procedimiento para consultas y reclamos</h2>
           <p> Para ejercer cualquiera de los derechos previstos en esta política, el titular podrá enviar una solicitud al correo: </p> <p> <strong>justiexpress@gmail.com</strong> </p> <p> Justiexpress responderá dentro de los términos establecidos por la legislación colombiana aplicable. </p>
         </article>
         <article class="legal__art" id="art-09">
-          <p class="mono">Artículo 09</p>
-          <h2>Seguridad de la información</h2>
+          <h2>Artículo 09. Seguridad de la información</h2>
           <p> Implementamos medidas técnicas, administrativas y organizacionales razonables para proteger la información contra pérdida, alteración, acceso no autorizado, divulgación indebida o destrucción. </p> <p> Sin embargo, ningún sistema tecnológico puede garantizar una seguridad absoluta, por lo que el usuario reconoce los riesgos inherentes a la transmisión electrónica de información. </p>
         </article>
         <article class="legal__art" id="art-10">
-          <p class="mono">Artículo 10</p>
-          <h2>Conservación de datos</h2>
+          <h2>Artículo 10. Conservación de datos</h2>
           <p> Los datos personales serán conservados únicamente durante el tiempo necesario para cumplir las finalidades descritas en esta política, atender obligaciones legales o resolver controversias que puedan surgir entre las partes. </p> <p> En particular, los documentos generados y la información de las transacciones podrán conservarse mientras existan obligaciones legales, contables o fiscales que lo exijan. El titular puede solicitar la supresión de sus datos en cualquier momento, salvo cuando exista un deber legal de conservarlos. </p>
         </article>
         <article class="legal__art" id="art-11">
-          <p class="mono">Artículo 11</p>
-          <h2>Transferencia y transmisión internacional de datos</h2>
+          <h2>Artículo 11. Transferencia y transmisión internacional de datos</h2>
           <p> Para prestar los servicios, Justiexpress se apoya en proveedores tecnológicos que pueden estar ubicados fuera de Colombia, tales como: servicios de inteligencia artificial para la generación de documentos, alojamiento y bases de datos en la nube, envío de correos electrónicos, plataformas de procesamiento de pagos, plataformas de mensajería (como WhatsApp Business, de Meta) y plataformas de publicidad y medición (como Google y Meta, en los términos del artículo 14). </p> <p> En consecuencia, la información personal —incluyendo los datos que el usuario suministra para generar sus documentos— podrá ser transferida, transmitida y/o almacenada en servidores ubicados en otros países. Al utilizar los servicios, el usuario autoriza expresamente dicha transferencia y transmisión internacional de datos, para la cual Justiexpress adopta medidas razonables de seguridad y exige a sus proveedores estándares adecuados de protección, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013. </p>
         </article>
         <article class="legal__art" id="art-12">
-          <p class="mono">Artículo 12</p>
-          <h2>Tratamiento de datos sensibles</h2>
+          <h2>Artículo 12. Tratamiento de datos sensibles</h2>
           <p> Algunos servicios (por ejemplo, la elaboración de acciones de tutela en materia de salud) pueden implicar el tratamiento de datos sensibles, como información relacionada con la salud, condiciones médicas, estado de embarazo o situaciones de especial protección. </p> <p> El suministro de datos sensibles es facultativo: el usuario no está obligado a proporcionarlos. Al incluir voluntariamente este tipo de información para la generación de su documento, el usuario otorga autorización expresa para su tratamiento con la única finalidad de prestar el servicio solicitado. Justiexpress aplica medidas reforzadas de seguridad sobre estos datos y recomienda no suministrar información sensible que no sea indispensable. </p> <p> Los datos sensibles —y el tipo de documento o trámite que permitiría inferirlos, como una tutela en salud— nunca se usan con fines publicitarios ni se comparten con plataformas de publicidad o de medición. </p>
         </article>
         <article class="legal__art" id="art-13">
-          <p class="mono">Artículo 13</p>
-          <h2>Verificador de Reporte Negativo y archivos cargados</h2>
+          <h2>Artículo 13. Verificador de Reporte Negativo y archivos cargados</h2>
           <p> El Verificador de Reporte Negativo permite al usuario cargar voluntariamente capturas de pantalla o el archivo PDF de su historia de crédito (por ejemplo, de DataCrédito o TransUnion) para obtener un diagnóstico orientativo sobre su reporte. Se trata de información financiera personal, sujeta además a la Ley 1266 de 2008 (Habeas Data Financiero). </p> <p> Al cargar esos archivos, el usuario autoriza de manera expresa e informada su tratamiento con la <strong>única finalidad</strong> de generar dicho diagnóstico y, si así lo decide, prellenar el documento jurídico que solicite a continuación. </p> <p> Para producir el diagnóstico, el archivo se transmite a un proveedor de servicios de inteligencia artificial que puede estar ubicado fuera de Colombia, en los términos de la sección de transferencia y transmisión internacional de datos de esta política. <strong> El archivo se procesa en memoria y no se almacena en nuestros servidores ni en los del proveedor una vez generado el diagnóstico </strong>; tampoco se conserva copia de la imagen ni del PDF cargado. </p> <p> El uso del Verificador es facultativo y su resultado se entrega mediante un pago único, informado en la plataforma antes de cargar cualquier archivo. El diagnóstico constituye orientación general de carácter informativo, elaborada a partir de lo que el usuario carga, y no sustituye la asesoría jurídica personalizada ni constituye un concepto legal sobre su caso concreto. </p>
         </article>
         <article class="legal__art" id="art-14">
-          <p class="mono">Artículo 14</p>
-          <h2>Cookies, analítica y publicidad</h2>
+          <h2>Artículo 14. Cookies, analítica y publicidad</h2>
           <p> Nuestras plataformas utilizan cookies y tecnologías similares para su funcionamiento, recordar preferencias (como el tema visual), medir el uso y mejorar el servicio. </p> <p> Asimismo, utilizamos herramientas de terceros para analizar el tráfico y la efectividad de nuestras campañas: Google (Google Ads y medición de conversiones) y Meta Platforms (Facebook e Instagram: píxel de Meta y API de conversiones). Para ello podemos compartir identificadores técnicos —como cookies, dirección IP y datos del navegador— y, de forma seudonimizada mediante cifrado (hash SHA-256), datos como el correo electrónico o el número de celular, con fines de medición de conversiones. Las herramientas de Meta solo se activan en visitas que llegan desde Facebook o Instagram y no reciben información sobre el documento o trámite que el usuario diligencia. </p> <p> Con base en la finalidad publicitaria descrita en el artículo 4, podemos usar el correo electrónico y el número de celular de las personas que iniciaron un trámite en la plataforma —cifrados (hash SHA-256) antes de salir de nuestros sistemas— para mostrarles anuncios de nuestros servicios en Facebook e Instagram (públicos personalizados de Meta). Meta compara esos datos cifrados con los de sus usuarios para mostrar los anuncios, según sus propias condiciones, y no recibe el contenido de los documentos, las respuestas del usuario ni el tipo de trámite. Nunca incluimos a quien se haya opuesto al uso de sus datos con fines comerciales o de mercadeo; el titular puede oponerse en cualquier momento escribiendo a <strong>justiexpress@gmail.com</strong> o con la opción de cancelación incluida en nuestros correos. </p> <p> El usuario puede gestionar las cookies desde la configuración de su navegador; deshabilitarlas puede afectar el funcionamiento de la plataforma. </p>
         </article>
         <article class="legal__art" id="art-15">
-          <p class="mono">Artículo 15</p>
-          <h2>Menores de edad</h2>
+          <h2>Artículo 15. Menores de edad</h2>
           <p> Nuestros servicios están dirigidos a personas mayores de edad. No recopilamos de forma consciente datos personales de menores de edad sin la autorización de sus representantes legales. Si identificamos que se han suministrado datos de un menor sin dicha autorización, procederemos a su eliminación. </p>
         </article>
         <article class="legal__art" id="art-16">
-          <p class="mono">Artículo 16</p>
-          <h2>Modificaciones de esta política</h2>
+          <h2>Artículo 16. Modificaciones de esta política</h2>
           <p> Justiexpress S.A.S. podrá actualizar o modificar la presente Política de Privacidad en cualquier momento. </p> <p> Las modificaciones entrarán en vigencia desde su publicación en los canales oficiales de la compañía. Cuando un cambio sea sustancial en los términos del artículo 5 del Decreto 1377 de 2013 —por referirse a la identificación del responsable o a la finalidad del tratamiento—, lo comunicaremos a los titulares antes de implementarlo o, a más tardar, al hacerlo y, si se refiere a la finalidad, solicitaremos una nueva autorización. </p>
         </article>
         <article class="legal__art" id="art-17">
-          <p class="mono">Artículo 17</p>
-          <h2>Contacto</h2>
+          <h2>Artículo 17. Contacto</h2>
           <p> Para cualquier consulta relacionada con protección de datos personales, privacidad o ejercicio de derechos como titular de información, puedes comunicarte con: </p> <p> <strong>Justiexpress S.A.S.</strong><br> Correo electrónico: <strong>justiexpress@gmail.com</strong> </p>
         </article>
         <div class="legal__art"><p> Al utilizar los servicios de Justiexpress, el usuario declara haber leído, comprendido y aceptado esta Política de Privacidad y Tratamiento de Datos Personales. </p> <a href="https://chat.justiexpress.com/" target="_blank" rel="noopener noreferrer" class="btn btn--hero" > Ir al Chat Jurídico Inteligente </a></div>
@@ -311,17 +295,19 @@
       </nav>
     </div>
     <div class="footer__legal">
-      <p>© 2026 Justiexpress S.A.S. · Justiexpress es una plataforma tecnológica de asistencia jurídica: sus documentos y cálculos se generan con inteligencia artificial, no constituyen asesoría jurídica definitiva ni crean una relación abogado-cliente, y no incluyen representación judicial.</p>
-      <nav aria-label="Legal">
-        <a href="/TyC.html">Términos y condiciones</a>
-        <a href="/PP.html">Política de privacidad</a>
-      </nav>
+      <p class="footer__note"><span class="footer__copy">© 2026 Justiexpress S.A.S.</span> Justiexpress es una plataforma tecnológica de asistencia jurídica: sus documentos y cálculos se generan con inteligencia artificial, no constituyen asesoría jurídica definitiva ni crean una relación abogado-cliente, y no incluyen representación judicial.</p>
+      <div class="footer__end">
+        <nav aria-label="Legal" class="footer__docs">
+          <a href="/TyC.html">Términos y condiciones</a>
+          <a href="/PP.html">Política de privacidad</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Tema de color">
+          <button type="button" data-theme-set="light" aria-pressed="true">Claro</button>
+          <button type="button" data-theme-set="dark" aria-pressed="false">Oscuro</button>
+        </div>
+      </div>
     </div>
   </div>
-<div class="theme-switch theme-switch--float" role="group" aria-label="Tema de color">
-  <button type="button" data-theme-set="light" aria-pressed="true" aria-label="Modo claro"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><span>Claro</span></button>
-  <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Modo oscuro"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-moon"/></svg><span>Oscuro</span></button>
-</div>
 </footer>
 <!-- /@partial -->
 </body>

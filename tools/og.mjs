@@ -48,7 +48,7 @@ const PAGES = [
   { slug: 'laboral', seal: 'CÁLCULO AL INSTANTE · JUSTIEXPRESS', kicker: 'Calculadora laboral', title: 'Lo que te deben, <em>al peso</em>.', price: '$19.900', unit: 'con informe PDF', doc: 'Liquidación laboral' },
   { slug: 'tributaria', seal: 'CÁLCULO AL INSTANTE · JUSTIEXPRESS', kicker: 'Calculadora tributaria · F-210', title: 'Tu renta, <em>sin sustos</em>.', price: '$19.900', unit: 'con informe PDF', doc: 'Renta · Formulario 210' },
   { slug: 'notarial', seal: 'CÁLCULO AL INSTANTE · JUSTIEXPRESS', kicker: 'Calculadora notarial y registral', title: 'Calculadora notarial <em>gratis</em>.', price: 'Gratis', unit: 'informe en PDF', doc: 'Gastos de escritura' },
-  { slug: 'tradicion', seal: 'ANOTACION POR ANOTACION · JUSTIEXPRESS', kicker: 'Folio de matrícula · Ley 1579 de 2012', title: 'Tu certificado dice más <em>de lo que parece</em>.', price: '$19.900', unit: 'pago único', doc: 'Certificado de tradición' },
+  { slug: 'tradicion', seal: 'ANOTACIÓN POR ANOTACIÓN · JUSTIEXPRESS', kicker: 'Folio de matrícula · Ley 1579 de 2012', title: 'Tu certificado dice más <em>de lo que parece</em>.', price: '$19.900', unit: 'pago único', doc: 'Certificado de tradición' },
   { slug: 'vivienda', seal: 'ESTUDIO EN MINUTOS · JUSTIEXPRESS', kicker: 'Estudio de riesgo de arrendamiento', title: 'Antes de entregar las llaves, <em>sepa a quién</em>.', price: '$29.900', unit: 'pago único', doc: 'Estudio del arrendatario' },
   { slug: 'terminos', seal: 'JUSTIEXPRESS · COLOMBIA · 2026', kicker: 'Justiexpress · Documento legal', title: 'Términos y <em>condiciones</em>.', doc: 'Términos y condiciones' },
   { slug: 'privacidad', seal: 'JUSTIEXPRESS · COLOMBIA · 2026', kicker: 'Justiexpress · Documento legal', title: 'Política de <em>privacidad</em>.', doc: 'Política de privacidad' },
@@ -57,43 +57,53 @@ const PAGES = [
 const b64 = (p) => fs.readFileSync(path.join(root, p)).toString('base64');
 const fontFace = (fam, file, style = 'normal', weight = 400) =>
   `@font-face{font-family:"${fam}";src:url(data:font/woff2;base64,${b64('assets/fonts/' + file)}) format("woff2");font-style:${style};font-weight:${weight}}`;
+// Sistema «Expediente» (dic 2026): papel mineral con la voz de la persona en
+// Jakarta 300 y, a la derecha, el campo con el escrito y la cifra en Newsreader.
 const css = [
-  fontFace('IS', 'instrument-serif.woff2'), fontFace('IS', 'instrument-serif-italic.woff2', 'italic'),
-  fontFace('MR', 'manrope-400.woff2', 'normal', 400), fontFace('MR', 'manrope-700.woff2', 'normal', 700), fontFace('MR', 'manrope-800.woff2', 'normal', 800),
-  fontFace('DM', 'dm-mono-500.woff2', 'normal', 500),
+  fontFace('JK', 'plus-jakarta-sans-300.woff2', 'normal', 300), fontFace('JK', 'plus-jakarta-sans-400.woff2', 'normal', 400),
+  fontFace('NR', 'newsreader-400.woff2'), fontFace('ND', 'newsreader-display-300.woff2', 'normal', 300),
 ].join('\n');
 const logo = `data:image/png;base64,${b64('assets/logo-114.png')}`;
 
+// Los textos de PAGES conservan las marcas del sistema anterior («·» y <em>):
+// el actual une con comas y deja el título en una sola voz.
+const limpio = (s) => s.replace(/<\/?em>/g, '').replace(/\s·\s/g, ', ');
+const nota = (p) => {
+  const s = (p.seal || 'Listo para radicar · JUSTIEXPRESS').split(' · ')[0];
+  if (/^JUSTIEXPRESS/i.test(s)) return '';
+  const t = s.toLowerCase();
+  return t[0].toUpperCase() + t.slice(1);
+};
+
 const html = (p) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#F5F2EA;color:#10181B;font-family:MR;position:relative;overflow:hidden}
-.frame{position:absolute;inset:0;padding:64px 70px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px}
-.k{font-family:DM;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:#0A6E63;display:flex;align-items:center;gap:14px}
-.k:before{content:"";width:36px;height:2px;background:#0A6E63}
-h1{font-family:IS;font-weight:400;font-size:${p.title.length > 58 ? 76 : 88}px;line-height:.98;letter-spacing:-.01em;margin-top:30px}
-h1 em{font-style:italic;background:linear-gradient(transparent 60%,rgba(0,229,212,.45) 60%,rgba(0,229,212,.45) 92%,transparent 92%)}
-.foot{position:absolute;left:70px;bottom:56px;display:flex;align-items:center;gap:22px}
-.foot img{height:52px;padding:8px 12px;background:#fff;border-radius:10px;box-shadow:0 0 0 1px rgba(16,24,27,.14)}
-.foot span{font-family:DM;font-size:18px;letter-spacing:.08em;color:#5F6769}
-.price{position:absolute;right:70px;bottom:56px;background:#10181B;color:#F5F2EA;border-radius:16px;padding:18px 26px;text-align:right}
-.price b{display:block;font-weight:800;font-size:46px;letter-spacing:-.03em;line-height:1}
-.price small{font-family:DM;font-size:15px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-.sheet{position:absolute;right:92px;top:58px;width:330px;height:380px;background:#FFFEFA;border-radius:6px;transform:rotate(3deg);
-  box-shadow:0 30px 60px -30px rgba(16,24,27,.45),0 0 0 1px rgba(16,24,27,.06);padding:34px 30px}
-.sheet:before{content:"";position:absolute;inset:0;background:#FFFEFA;border-radius:6px;transform:rotate(-5deg) translate(-14px,10px);z-index:-1;box-shadow:0 0 0 1px rgba(16,24,27,.08)}
-.sheet .m{font-family:DM;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5F6769}
-.sheet .r{font-family:IS;font-style:italic;font-size:32px;line-height:1.05;margin:14px 0 18px}
-.ln{height:9px;border-radius:5px;background:rgba(16,24,27,.12);margin:10px 0}
-.seal{position:absolute;right:-34px;bottom:-40px;width:150px;height:150px;color:#A63A22;transform:rotate(-14deg)}
-.seal text{font-family:DM;font-size:10.5px;letter-spacing:2.6px;fill:currentColor}
-</style></head><body><div class="frame"><div>
-<p class="k">${p.kicker}</p><h1>${p.title}</h1></div></div>
-<div class="sheet"><p class="m">Ref.</p><p class="r">${p.doc}</p>
+body{width:1200px;height:630px;background:oklch(97.8% 0.005 170);color:oklch(21% 0.025 190);font-family:JK;position:relative;overflow:hidden}
+.izq{position:absolute;left:72px;top:64px;bottom:60px;width:620px;display:flex;flex-direction:column}
+.k{font-size:22px;font-weight:400;color:oklch(47% 0.02 188);padding-top:18px;border-top:1px solid oklch(62% 0.02 188)}
+h1{font-weight:300;font-size:${limpio(p.title).length > 58 ? 60 : 72}px;line-height:1.04;letter-spacing:-.025em;margin-top:34px;text-wrap:balance}
+.pie{margin-top:auto;display:flex;align-items:center;gap:20px}
+.pie img{height:50px;padding:7px 11px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px oklch(87% 0.01 180)}
+.pie span{font-size:20px;color:oklch(47% 0.02 188)}
+.campo{position:absolute;right:0;top:0;bottom:0;width:430px;background:oklch(25% 0.045 183);color:oklch(96% 0.01 180)}
+.aro{position:absolute;left:45px;top:59px;width:340px;height:340px;border-radius:50%;border:1px solid oklch(40% 0.04 183)}
+.aro i{position:absolute;left:100%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);border-radius:50%;background:oklch(96% 0.01 180)}
+.hoja{position:absolute;left:90px;top:64px;width:250px;height:330px;background:oklch(97.8% 0.005 170);color:oklch(21% 0.025 190);padding:28px 26px;box-shadow:0 24px 48px -24px oklch(10% 0.03 190 / .7)}
+.hoja .m{font-size:13px;color:oklch(47% 0.02 188)}
+.hoja .r{font-family:NR;font-size:27px;line-height:1.1;margin:10px 0 20px}
+.ln{height:1px;background:oklch(84% 0.01 180);margin:13px 0}
+.ok{position:absolute;left:26px;bottom:24px;display:flex;align-items:center;gap:8px;font-size:14px;color:oklch(47% 0.09 182)}
+.precio{position:absolute;left:56px;right:56px;bottom:56px}
+.precio b{display:block;font-family:ND;font-weight:300;font-size:72px;line-height:1;letter-spacing:-.01em}
+.precio small{display:block;font-size:19px;color:oklch(83% 0.06 178);margin-top:8px}
+</style></head><body>
+<div class="izq"><p class="k">${limpio(p.kicker)}</p><h1>${limpio(p.title)}</h1>
+<div class="pie"><img src="${logo}" alt=""><span>justiexpress.com</span></div></div>
+<div class="campo"><div class="aro"><i></i></div>
+<div class="hoja"><p class="m">Ref.</p><p class="r">${p.doc}</p>
 <div class="ln" style="width:92%"></div><div class="ln" style="width:78%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:55%"></div>
-<div class="ln" style="width:90%;margin-top:26px"></div><div class="ln" style="width:70%"></div>
-<div class="seal"><svg viewBox="0 0 140 140" width="150" height="150"><defs><path id="c" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><circle cx="70" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="70" cy="70" r="40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/><text><textPath href="#c">${(p.seal || 'LISTO PARA RADICAR · JUSTIEXPRESS') + ' ·'}</textPath></text><path d="m54 71 11 11 22-24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-<div class="foot"><img src="${logo}" alt=""><span>justiexpress.com</span></div>
-${p.price ? `<div class="price"><b>${p.price}</b><small>${p.unit}</small></div>` : ''}
+<div class="ln" style="width:90%;margin-top:24px"></div><div class="ln" style="width:70%"></div>
+${nota(p) ? `<p class="ok"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${nota(p)}</p>` : ''}</div>
+${p.price ? `<div class="precio"><b>${p.price}</b><small>${p.unit}</small></div>` : ''}</div>
 </body></html>`;
 
 const only = process.argv[2];

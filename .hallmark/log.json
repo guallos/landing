@@ -1,0 +1,23 @@
+[
+ {
+  "shape": "Expediente: one system, a hero composition per page family",
+  "theme": "custom",
+  "axes": "light/grotesk-light/chromatic-cyan",
+  "hero": "servicio: copy 1-7 + writ 9-12 on the field; calculadora: wide title + ledger 1-6 + copy 8-12; guia: paper title + side actions; nosotros: narrow letter; inicio: poster title + writ",
+  "nav": "one line on paper, logo on white plate, one action, Menu drawer",
+  "footer": "columns over a legal row with the theme switch",
+  "imagery": "the product built: the writ and the result ledger",
+  "photos": [],
+  "entry": "redesign full of 34 static landings",
+  "fingerprint": "two voices: Plus Jakarta Sans for the person, Newsreader for the writ and the law; petrol field, mineral paper, cyan only on the action",
+  "sections": "hero, ficha band, cases register, law monument, anatomy, steps, FAQ, related, closing",
+  "signature": "the person sentence set beside the writ it becomes",
+  "waived": [
+   "84",
+   "38iii"
+  ],
+  "prompt": "rediseño de las landings de Justiexpress: confianza, claridad y seriedad accesible, mobile-first, WCAG AA",
+  "date": "2026-12-11",
+  "mode": "build"
+ }
+]

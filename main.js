@@ -3,9 +3,9 @@
    ───────────────────────────────────────────────────────────────
    1. Atribución hacia el chat (utm/gclid + marca de orgánico)
    2. Navegación (menú móvil, desplegable de calculadoras)
-   3. Botón flotante de WhatsApp (aparece al hacer scroll)
-   3b. Selector de tema flotante (se aparta de los botones)
-   4. Videos: destacado 16:9 + riel de reels (solo en la home)
+   2d. Índice lateral de las guías (resalta la parte que se lee)
+   3. Barra de acción móvil (la acción del hero, siempre a mano)
+   4. La órbita de «Cómo funciona» (los pasos se recorren con el scroll)
 
    Nada de lo visible depende de este archivo: si falla, la página
    se lee completa (ver reglas en styles.css).
@@ -54,7 +54,7 @@
     return marcar(u).toString();
   }
 
-  // Expuesta para redecorar enlaces creados dinámicamente (CTA de los reels).
+  // Expuesta para redecorar enlaces creados dinámicamente.
   window.jeDecorarEnlacesChat = function (scope) {
     (scope || document).querySelectorAll('a[href*="chat.justiexpress.com"]').forEach(function (a) {
       try {
@@ -159,305 +159,106 @@
   activar(links[0].getAttribute('href').slice(1));
 })();
 
-/* ── 3. WHATSAPP FLOTANTE ──────────────────────────────────────────
-   No tapa el CTA del hero en el primer pantallazo: aparece tras 360 px. */
+/* ── 2d. ÍNDICE DE LAS GUÍAS ───────────────────────────────────────
+   Marca con aria-current la parte de la guía que se está leyendo. */
 (function () {
-  var fab = document.querySelector('.fab-wa');
-  if (!fab) return;
-  var ticking = false;
-  var update = function () { fab.classList.toggle('is-visible', window.scrollY > 360); ticking = false; };
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  update();
+  var nav = document.querySelector('.indice');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { if (a === byId[e.target.id]) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
 })();
 
-/* ── 3b. SELECTOR DE TEMA FLOTANTE ─────────────────────────────────
-   Siempre visible, salvo cuando quedaría ENCIMA de un botón: según el
-   alto de la pantalla, el CTA del hero cae justo en su franja al cargar.
-   Mientras un botón pasa por debajo, se desvanece (solo opacidad: si se
-   moviera, cambiaría su propia caja y parpadearía). */
+/* ── 3. BARRA DE ACCIÓN MÓVIL ──────────────────────────────────────
+   En móvil la acción principal queda siempre a mano: la barra copia el
+   botón principal del hero (su texto y su enlace ya decorado) y se
+   esconde mientras ese botón está a la vista. Sin JS se ve siempre. */
 (function () {
-  var sw = document.querySelector('.theme-switch--float');
-  if (!sw) return;
-  var btns = Array.prototype.slice.call(document.querySelectorAll('.btn'));
-  var ticking = false;
-  var update = function () {
-    ticking = false;
-    var s = sw.getBoundingClientRect(), m = 8;
-    sw.classList.toggle('is-apartado', btns.some(function (b) {
-      var r = b.getBoundingClientRect();
-      return r.width > 0 && r.bottom > s.top - m && r.top < s.bottom + m && r.right > s.left - m && r.left < s.right + m;
-    }));
-  };
-  var pedir = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  window.addEventListener('scroll', pedir, { passive: true });
-  window.addEventListener('resize', pedir);
-  window.addEventListener('load', pedir);
-  if (document.fonts) document.fonts.ready.then(pedir);
-  update();
+  var barra = document.getElementById('barra');
+  if (!barra) return;
+  var go = barra.querySelector('.barra__go');
+  var heroBtn = document.querySelector('.hero .btn--primary');
+  if (heroBtn && go) {
+    go.href = heroBtn.href;
+    go.textContent = heroBtn.textContent.trim();
+    if (heroBtn.target) { go.target = heroBtn.target; go.rel = heroBtn.rel; }
+  }
+  var cta = document.querySelector('.hero__cta');
+  if (!cta || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    barra.classList.toggle('is-oculta', entries[0].isIntersecting);
+  }).observe(cta);
 })();
 
-/* ── 4. VIDEOS ─────────────────────────────────────────────────────
-   Riel horizontal de verticales enmarcados como teléfono. Patrón "facade":
-   solo miniaturas hasta que la sección se acerca; entonces la tarjeta
-   CENTRADA se vuelve un preview silenciado (un solo medio vivo a la vez).
-   Clic → con sonido. Cada video lleva un CTA de conversión (`cta`).
+/* ── 4. LA ÓRBITA DE «CÓMO FUNCIONA» ─────────────────────────────────
+   En las páginas de venta los pasos se recorren con el scroll: la escena
+   queda fija, un trazo cierra el aro y cada paso entra a su turno; el
+   último cae sobre el campo. Solo con movimiento permitido y una lista de
+   3 a 5 pasos sin enlaces; si no, queda la lista de siempre (styles.css). */
+(function () {
+  var sec = document.getElementById('como-funciona');
+  var list = sec && sec.querySelector('.steps');
+  if (!list || !window.matchMedia || !window.requestAnimationFrame) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (list.querySelector('a, button')) return;
+  var steps = Array.prototype.slice.call(list.children);
+  var n = steps.length;
+  if (n < 3 || n > 5) return;
 
-   Fuentes admitidas por tarjeta:
-   • YouTube:     { id: 'VIDEO_ID', title, tag, cta }
-   • MP4 propio:  { type: 'video', src: 'reels/x.mp4', poster: 'reels/x.jpg', title, tag, cta }
+  var marcas = '', nums = '';
+  for (var i = 0; i < n; i++) {
+    marcas += '<span class="orbita__marca" style="--k:' + i + '"></span>';
+    nums += '<span class="orbita__num">' + (i + 1) + '</span>';
+  }
+  var aro = document.createElement('div');
+  aro.className = 'orbita__aro';
+  aro.setAttribute('aria-hidden', 'true');
+  aro.innerHTML = '<svg viewBox="0 0 100 100" focusable="false"><circle class="orbita__via" cx="50" cy="50" r="49"/><circle class="orbita__traza" cx="50" cy="50" r="49" pathLength="100"/></svg>' +
+    marcas + '<span class="orbita__disco">' + nums + '</span><span class="orbita__giro"><span class="orbita__punto"></span></span>';
+  var pista = document.createElement('div');
+  pista.className = 'orbita__pista';
+  var escena = document.createElement('div');
+  escena.className = 'orbita__escena';
+  list.parentNode.insertBefore(pista, list);
+  escena.appendChild(aro);
+  escena.appendChild(list);
+  pista.appendChild(escena);
+  sec.classList.add('orbita');
+  sec.setAttribute('data-js-orbita', '');
+  sec.style.setProperty('--n', n);
 
-   ⚠️ NO declarar VideoObject por estos videos (GSC, jul 2026): el riel
-   lo construye JS y no hay reproductor en el HTML entregado.          */
-const videoData = [
-  // ── Reels propios (TikTok @tucasolegal), auto-alojados en reels/ ──
-  { type: 'video', src: '/reels/tt-7658354115797437716.mp4', poster: '/reels/tt-7658354115797437716.jpg', title: 'Un testamento evita peleas familiares', tag: 'Familia',
-    cta: { label: 'Consulta tu caso', href: 'https://chat.justiexpress.com/' } },
-  { type: 'video', src: '/reels/tt-7658001775575747861.mp4', poster: '/reels/tt-7658001775575747861.jpg', title: '¿Vas a hacer escrituras? Calcula el costo', tag: 'Notarial',
-    cta: { label: 'Gastos notariales', href: 'https://chat.justiexpress.com/?categoria=calculadora-notarial' } },
-  { type: 'video', src: '/reels/tt-7657001169935404308.mp4', poster: '/reels/tt-7657001169935404308.jpg', title: '+100 documentos y calculadoras en tu bolsillo', tag: 'General',
-    cta: { label: 'Descúbrelo', href: 'https://chat.justiexpress.com/' } },
-  { type: 'video', src: '/reels/tt-7656789935915109653.mp4', poster: '/reels/tt-7656789935915109653.jpg', title: '¿Ganaste una tutela y no cumplen? Desacato', tag: 'Tutela',
-    cta: { label: 'Haz tu desacato', href: 'https://chat.justiexpress.com/?categoria=tutela' } },
-  { type: 'video', src: '/reels/tt-7656577260300143892.mp4', poster: '/reels/tt-7656577260300143892.jpg', title: 'Contratos, cartas y tutelas: todo en uno', tag: 'General',
-    cta: { label: 'Explóralos', href: 'https://chat.justiexpress.com/' } },
-  { type: 'video', src: '/reels/tt-7655713678376979733.mp4', poster: '/reels/tt-7655713678376979733.jpg', title: 'Crea documentos legales en 3 pasos', tag: 'General',
-    cta: { label: 'Empieza ahora', href: 'https://chat.justiexpress.com/' } },
-  { type: 'video', src: '/reels/tt-7655295586698087701.mp4', poster: '/reels/tt-7655295586698087701.jpg', title: 'Mete una tutela sin abogado', tag: 'Tutela',
-    cta: { label: 'Haz tu tutela', href: 'https://chat.justiexpress.com/?categoria=tutela' } },
-  { type: 'video', src: '/reels/tt-7655014000433876244.mp4', poster: '/reels/tt-7655014000433876244.jpg', title: 'Calcula tu liquidación tú mismo', tag: 'Laboral',
-    cta: { label: 'Saca tus cuentas', href: 'https://chat.justiexpress.com/?categoria=calculadora-laboral' } },
-  { type: 'video', src: '/reels/tt-7654603026652581140.mp4', poster: '/reels/tt-7654603026652581140.jpg', title: 'Deja de googlear tus dudas legales', tag: 'General',
-    cta: { label: 'Pregúntale a la IA', href: 'https://chat.justiexpress.com/' } },
-  { type: 'video', src: '/reels/tt-7653854050995408148.mp4', poster: '/reels/tt-7653854050995408148.jpg', title: 'Tu abogado, ahora en el bolsillo', tag: 'General',
-    cta: { label: 'Iniciar consulta', href: 'https://chat.justiexpress.com/' } },
-  { type: 'video', src: '/reels/tt-7653110144452037908.mp4', poster: '/reels/tt-7653110144452037908.jpg', title: '¿Te deben liquidación o cesantías?', tag: 'Laboral',
-    cta: { label: 'Saca tus cuentas', href: 'https://chat.justiexpress.com/?categoria=calculadora-laboral' } },
-  { type: 'video', src: '/reels/tt-7652751659998727445.mp4', poster: '/reels/tt-7652751659998727445.jpg', title: 'Documentos con IA, validados por abogados', tag: 'General',
-    cta: { label: 'Crea el tuyo', href: 'https://chat.justiexpress.com/' } },
-  { type: 'video', src: '/reels/tt-7652427139114863892.mp4', poster: '/reels/tt-7652427139114863892.jpg', title: 'Herramientas legales que todos deberían tener', tag: 'General',
-    cta: { label: 'Explóralas', href: 'https://chat.justiexpress.com/' } },
-  { type: 'video', src: '/reels/tt-7651990544960343317.mp4', poster: '/reels/tt-7651990544960343317.jpg', title: '¿Tu EPS te incumple? Mete una tutela', tag: 'Salud',
-    cta: { label: 'Protege tu derecho', href: 'https://chat.justiexpress.com/?categoria=tutela' } },
-  { type: 'video', src: '/reels/tt-7651666684855487765.mp4', poster: '/reels/tt-7651666684855487765.jpg', title: 'Resolver tu caso legal, así de fácil', tag: 'General',
-    cta: { label: 'Iniciar consulta', href: 'https://chat.justiexpress.com/' } },
-  { type: 'video', src: '/reels/tt-7658735599439875348.mp4', poster: '/reels/tt-7658735599439875348.jpg', title: 'Declarar renta siendo asalariado', tag: 'Tributaria',
-    cta: { label: 'Calcula tu renta', href: 'https://chat.justiexpress.com/?categoria=calculadora-tributaria' } },
-
-  // ── Shorts educativos (YouTube) ──
-  { id: 'YBZ-CSoLCss', title: 'Tu Caso Legal', tag: 'General',
-    cta: { label: 'Iniciar consulta', href: 'https://chat.justiexpress.com/' } },
-  { id: 'Ls6kI-jiDcA', title: '¡Pilas! Si trabajas en casa, la ley cambió', tag: 'Laboral',
-    cta: { label: 'Haz tu petición', href: 'https://chat.justiexpress.com/?categoria=derecho-peticion' } },
-  { id: '51Po7NEGzfA', title: '¿Vivieron juntos más de dos años?', tag: 'Familia',
-    cta: { label: 'Consulta tu caso', href: 'https://chat.justiexpress.com/' } },
-  { id: 'wiyEbWDBcFM', title: 'Prescripción de deudas en Colombia', tag: 'Deudas',
-    cta: { label: 'Consulta tu caso', href: 'https://chat.justiexpress.com/' } },
-  { id: 'X-LUOHPSYKo', title: 'Nueva ley de divorcio', tag: 'Familia',
-    cta: { label: 'Consulta tu caso', href: 'https://chat.justiexpress.com/' } },
-  { id: 'njoVgALV9pw', title: 'Eliminar reportes negativos', tag: 'Crédito',
-    cta: { label: 'Haz tu petición', href: 'https://chat.justiexpress.com/?categoria=derecho-peticion' } },
-  { id: '4u7OzJJ8hlg', title: 'Embargo de salario', tag: 'Laboral',
-    cta: { label: 'Protege tu derecho', href: 'https://chat.justiexpress.com/?categoria=tutela' } },
-  { id: 'B-SE77MnWPo', title: 'Devoluciones por Internet', tag: 'Consumidor',
-    cta: { label: 'Haz tu petición', href: 'https://chat.justiexpress.com/?categoria=derecho-peticion' } },
-  { id: 'w8wRLskbR7A', title: 'Protección laboral embarazo', tag: 'Laboral',
-    cta: { label: 'Protege tu derecho', href: 'https://chat.justiexpress.com/?categoria=tutela' } },
-  { id: 'NGOg_5oLbuA', title: 'Garantía carro usado', tag: 'Consumidor',
-    cta: { label: 'Haz tu petición', href: 'https://chat.justiexpress.com/?categoria=derecho-peticion' } },
-];
-
-(function initReels() {
-  const rail = document.getElementById('reels-rail');
-  if (!rail) return;
-  const dotsBox = document.getElementById('reels-dots');
-  const chipsBox = document.getElementById('reels-filters');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-  let cards = [], visible = [], activeIdx = -1, built = false, raf = null;
-
-  function build() {
-    if (built) return;
-    built = true;
-    const frag = document.createDocumentFragment();
-    videoData.forEach((v, i) => {
-      const card = document.createElement('article');
-      card.className = 'reel-card';
-      card.dataset.idx = i;
-      card.dataset.tag = v.tag;
-      const thumb = v.type === 'video' ? (v.poster || '') : `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
-      card.innerHTML = `
-        <div class="reel-phone">
-          <span class="reel-notch"></span>
-          <div class="reel-media">
-            <img src="${esc(thumb)}" alt="" width="240" height="427" loading="lazy" decoding="async" />
-            <span class="reel-tag">${esc(v.tag)}</span>
-            <button class="reel-play" type="button" aria-label="Reproducir: ${esc(v.title)}">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
-            </button>
-            <div class="reel-overlay">
-              <h3 class="reel-title">${esc(v.title)}</h3>
-              <a class="reel-cta" href="${esc(v.cta.href)}" target="_blank" rel="noopener noreferrer">${esc(v.cta.label)} →</a>
-            </div>
-          </div>
-        </div>`;
-      card.querySelector('.reel-play').addEventListener('click', (e) => { e.stopPropagation(); playFull(card, v); });
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('.reel-cta')) return;
-        const idx = visible.indexOf(card);
-        if (idx === activeIdx) playFull(card, v); else scrollToCard(idx);
-      });
-      frag.appendChild(card);
-      cards.push(card);
-    });
-    rail.appendChild(frag);
-    if (typeof window.jeDecorarEnlacesChat === 'function') window.jeDecorarEnlacesChat(rail);
-
-    if (chipsBox) {
-      ['Todos', ...new Set(videoData.map((v) => v.tag))].forEach((t, i) => {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'reels-chip' + (i === 0 ? ' active' : '');
-        chip.setAttribute('aria-pressed', String(i === 0));
-        chip.textContent = t;
-        chip.addEventListener('click', () => applyFilter(t, chip));
-        chipsBox.appendChild(chip);
-      });
+  var traza = aro.querySelector('.orbita__traza');
+  var marcaEls = aro.querySelectorAll('.orbita__marca');
+  var numEls = aro.querySelectorAll('.orbita__num');
+  var tope = 0, actual = -1, pendiente = false;
+  function medir() { tope = parseFloat(getComputedStyle(escena).top) || 0; }
+  function pintar() {
+    pendiente = false;
+    var r = pista.getBoundingClientRect();
+    var recorrido = r.height - escena.offsetHeight;
+    var p = recorrido > 0 ? Math.min(1, Math.max(0, (tope - r.top) / recorrido)) : 0;
+    sec.style.setProperty('--p', p.toFixed(4));
+    traza.style.strokeDashoffset = (100 - p * 100).toFixed(2);
+    var k = Math.min(n - 1, Math.floor(p * n));
+    if (k === actual) return;
+    actual = k;
+    for (var j = 0; j < n; j++) {
+      steps[j].classList.toggle('is-on', j === k);
+      numEls[j].classList.toggle('is-on', j === k);
+      marcaEls[j].classList.toggle('is-paso', j <= k);
     }
-    visible = cards.slice();
-    buildDots();
-    rail.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    requestAnimationFrame(updateActive);
+    sec.classList.toggle('is-campo', k === n - 1);
   }
-
-  function applyFilter(tag, chip) {
-    chipsBox.querySelectorAll('.reels-chip').forEach((c) => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
-    chip.classList.add('active');
-    chip.setAttribute('aria-pressed', 'true');
-    cards.forEach((c) => { revertCard(c); c.hidden = !(tag === 'Todos' || c.dataset.tag === tag); });
-    visible = cards.filter((c) => !c.hidden);
-    activeIdx = -1;
-    buildDots();
-    rail.scrollTo({ left: 0, behavior: 'auto' });
-    requestAnimationFrame(updateActive);
-  }
-
-  function buildDots() {
-    if (!dotsBox) return;
-    dotsBox.innerHTML = '';
-    visible.forEach((c, i) => {
-      const d = document.createElement('button');
-      d.type = 'button';
-      d.className = 'reels-dot';
-      d.setAttribute('aria-label', `Ir al video ${i + 1}`);
-      d.addEventListener('click', () => scrollToCard(i));
-      dotsBox.appendChild(d);
-    });
-  }
-
-  function scrollToCard(i) {
-    const c = visible[i];
-    if (c) rail.scrollTo({ left: c.offsetLeft - (rail.clientWidth - c.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
-  }
-
-  function updateActive() {
-    if (!visible.length) return;
-    const center = rail.scrollLeft + rail.clientWidth / 2;
-    let best = 0, bestDist = Infinity;
-    visible.forEach((c, i) => {
-      const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - center);
-      if (d < bestDist) { bestDist = d; best = i; }
-    });
-    if (best === activeIdx) return;
-    if (activeIdx > -1 && visible[activeIdx]) revertCard(visible[activeIdx]);
-    activeIdx = best;
-    visible.forEach((c, i) => c.classList.toggle('is-active', i === best));
-    if (dotsBox) dotsBox.querySelectorAll('.reels-dot').forEach((d, i) => { d.classList.toggle('active', i === best); d.setAttribute('aria-current', i === best ? 'true' : 'false'); });
-    previewCard(visible[best]);
-  }
-
-  function makeMedia(v, sound) {
-    if (v.type === 'video') {
-      const el = document.createElement('video');
-      el.src = v.src;
-      if (v.poster) el.poster = v.poster;
-      el.playsInline = true;
-      el.autoplay = true;
-      if (sound) el.controls = true;
-      else { el.muted = true; el.loop = true; el.tabIndex = -1; el.setAttribute('aria-hidden', 'true'); }
-      if (el.play) el.play().catch(() => {});
-      return el;
-    }
-    const f = document.createElement('iframe');
-    f.src = sound
-      ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&controls=1&modestbranding=1&rel=0&playsinline=1`
-      : `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&loop=1&playlist=${v.id}&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1`;
-    f.title = sound ? v.title : 'Vista previa';
-    f.allow = sound ? 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' : 'autoplay; encrypted-media';
-    if (sound) f.allowFullscreen = true; else { f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); }
-    return f;
-  }
-
-  function previewCard(card) {
-    if (reduce || !card || card.classList.contains('is-playing') || card.querySelector('iframe, video')) return;
-    card.querySelector('.reel-media').insertBefore(makeMedia(videoData[card.dataset.idx], false), card.querySelector('.reel-tag'));
-  }
-
-  function playFull(card, v) {
-    const idx = visible.indexOf(card);
-    if (idx > -1 && idx !== activeIdx) {
-      if (activeIdx > -1 && visible[activeIdx]) revertCard(visible[activeIdx]);
-      scrollToCard(idx);
-    }
-    const old = card.querySelector('iframe, video');
-    if (old) old.remove();
-    card.classList.add('is-playing');
-    card.querySelector('.reel-media').insertBefore(makeMedia(v, true), card.querySelector('.reel-tag'));
-  }
-
-  function revertCard(card) {
-    card.classList.remove('is-playing');
-    const m = card.querySelector('iframe, video');
-    if (m) m.remove();
-  }
-
-  function onScroll() { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(updateActive); }
-
-  document.getElementById('vid-prev')?.addEventListener('click', () => scrollToCard(Math.max(0, activeIdx - 1)));
-  document.getElementById('vid-next')?.addEventListener('click', () => scrollToCard(Math.min(visible.length - 1, activeIdx + 1)));
-
-  // Construir el riel solo cuando la sección se acerca (no cuesta nada en la carga).
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); build(); }
-    }, { rootMargin: '600px 0px' });
-    io.observe(rail);
-  } else build();
+  function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', function () { medir(); pedir(); });
+  medir();
+  pintar();
 })();
-
-/* Video destacado 16:9 (facade: clic → iframe con sonido) */
-(function initFeatured() {
-  const media = document.getElementById('featured-media');
-  if (!media) return;
-  const play = () => {
-    if (media.querySelector('iframe')) return;
-    const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${media.dataset.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-    f.title = media.dataset.title || 'Video';
-    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-    f.allowFullscreen = true;
-    media.appendChild(f);
-    media.classList.add('is-playing');
-  };
-  media.addEventListener('click', play);
-  media.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
-})();
-
-/* ── 5. EFECTOS VISUALES (fx.js) ───────────────────────────────────
-   Se cargan después del load y en tiempo libre: el primer render y la
-   interactividad no esperan por la escena 3D ni por el shader. */
-window.addEventListener('load', function () {
-  var cargar = function () { var s = document.createElement('script'); s.src = '/fx.js'; s.async = true; document.head.appendChild(s); };
-  if ('requestIdleCallback' in window) requestIdleCallback(cargar, { timeout: 1500 }); else setTimeout(cargar, 600);
-});

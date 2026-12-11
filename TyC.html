@@ -7,7 +7,7 @@
   <meta name="description" content="Términos y condiciones de uso de la plataforma y del Chat Jurídico de Justiexpress S.A.S.: alcance del servicio, pagos, reembolsos y responsabilidad." />
   <link rel="canonical" href="https://www.justiexpress.com/TyC.html" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-  <meta name="theme-color" content="#F5F2EA" />
+  <meta name="theme-color" content="#F5F9F7" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.justiexpress.com/TyC.html" />
   <meta property="og:title" content="Términos y Condiciones de uso | Justiexpress" />
@@ -29,8 +29,9 @@
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-300.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin />
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css" />
   <script src="/main.js" defer></script>
@@ -85,12 +86,12 @@
   }
   </script>
 </head>
-<body>
+<body data-familia="legal">
 <!-- @partial nav -->
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="nav" id="nav">
   <div class="wrap nav__bar">
-    <a href="/" class="nav__brand" aria-label="Justiexpress · Tu Caso Legal — inicio">
+    <a href="/" class="nav__brand" aria-label="Justiexpress, Tu Caso Legal: inicio">
       <picture>
         <source type="image/webp" srcset="/assets/logo-76.webp 2x, /assets/logo-114.webp 3x" />
         <img src="/assets/logo-76.png" width="74" height="34" alt="Justiexpress · Tu Caso Legal" />
@@ -102,39 +103,39 @@
         <li><a class="nav__link" href="/derecho-de-peticion/">Petición</a></li>
         <li><a class="nav__link" href="/desacato/">Desacato</a></li>
         <li class="nav__menu" data-menu>
-          <button class="nav__link" type="button" aria-expanded="false" aria-controls="menu-calc">Calculadoras <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-chevron"/></svg></button>
+          <button class="nav__link" type="button" aria-expanded="false" aria-controls="menu-calc">Calculadoras <svg class="icon nav__chev" aria-hidden="true"><use href="/assets/icons.svg#i-chevron"/></svg></button>
           <ul class="nav__pop" id="menu-calc">
-            <li><a href="/calculadora-laboral/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-case"/></svg><strong>Laboral</strong><span>Liquidación, cesantías, prima</span></a></li>
-            <li><a href="/calculadora-tributaria/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-percent"/></svg><strong>Tributaria</strong><span>Renta F-210 y retención</span></a></li>
-            <li><a href="/calculadora-notarial/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-house"/></svg><strong>Notarial y registral</strong><span>Gastos de escritura</span></a></li>
-            <li class="nav__pop-pitch"><a href="https://chat.justiexpress.com/pitch/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-play"/></svg><strong>Míralas en acción</strong><span>Las 6 herramientas, con informes de ejemplo</span></a></li>
+            <li><a href="/calculadora-laboral/"><strong>Laboral</strong><span>Liquidación, cesantías, prima</span></a></li>
+            <li><a href="/calculadora-tributaria/"><strong>Tributaria</strong><span>Renta F-210 y retención</span></a></li>
+            <li><a href="/calculadora-notarial/"><strong>Notarial y registral</strong><span>Gastos de escritura</span></a></li>
+            <li class="nav__pop-pitch"><a href="https://chat.justiexpress.com/pitch/"><strong>Míralas en acción</strong><span>Las 6 herramientas, con informes de ejemplo</span></a></li>
           </ul>
         </li>
         <li><a class="nav__link" href="/vivienda/">Vivienda</a></li>
       </ul>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso <svg class="icon icon--go" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-      <button class="nav__burger" type="button" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span></span></button>
+      <a class="btn btn--primary btn--sm nav__go" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso</a>
+      <button class="nav__burger" type="button" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer">Menú</button>
     </div>
   </div>
   <div class="nav__drawer" id="drawer">
-    <div class="wrap">
-      <span class="mono">Documentos</span>
+    <div class="wrap nav__drawer-in">
+      <p class="nav__group">Documentos</p>
       <ul>
-        <li><a href="/accion-de-tutela/">Acción de tutela <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/derecho-de-peticion/">Derecho de petición <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/desacato/">Incidente de desacato <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
+        <li><a href="/accion-de-tutela/">Acción de tutela</a></li>
+        <li><a href="/derecho-de-peticion/">Derecho de petición</a></li>
+        <li><a href="/desacato/">Incidente de desacato</a></li>
       </ul>
-      <span class="mono">Calculadoras y vivienda</span>
+      <p class="nav__group">Calculadoras y vivienda</p>
       <ul>
-        <li><a href="/calculadora-laboral/">Calculadora laboral <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/calculadora-tributaria/">Calculadora tributaria <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/calculadora-notarial/">Calculadora notarial <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/vivienda/">Vivienda y arriendo <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="https://chat.justiexpress.com/pitch/">Las herramientas en acción <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
+        <li><a href="/calculadora-laboral/">Calculadora laboral</a></li>
+        <li><a href="/calculadora-tributaria/">Calculadora tributaria</a></li>
+        <li><a href="/calculadora-notarial/">Calculadora notarial</a></li>
+        <li><a href="/vivienda/">Vivienda y arriendo</a></li>
+        <li><a href="https://chat.justiexpress.com/pitch/">Las herramientas en acción</a></li>
       </ul>
-      <a class="btn btn--primary" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso <svg class="icon icon--go" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+      <a class="btn btn--primary" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso</a>
     </div>
   </div>
 </header>
@@ -150,15 +151,15 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <p class="eyebrow mono">Última actualización · Julio 2026</p>
-      <h1 class="hero__title" id="hero-title">Términos y <em>Condiciones</em></h1>
+      <h1 class="hero__title" id="hero-title">Términos y Condiciones</h1>
       <p class="hero__lede">Estos términos regulan el acceso y uso del Chat Jurídico Inteligente, las plataformas digitales y los servicios tecnológicos prestados por Justiexpress S.A.S.</p>
+      <p class="hero__meta">Última actualización: Julio 2026</p>
     </div>
   </section>
 
   <div class="wrap legal">
     <nav class="legal__toc" aria-label="Contenido del documento">
-      <p class="mono" style="color:var(--ink-3);margin-bottom:10px">Contenido</p>
+      <p class="legal__toc-t">Contenido</p>
       <ol><li><a href="#art-01">Objeto</a></li><li><a href="#art-02">Naturaleza del servicio</a></li><li><a href="#art-03">No constituye asesoría jurídica definitiva</a></li><li><a href="#art-04">Intervención de abogados</a></li><li><a href="#art-05">Ausencia de relación abogado-cliente</a></li><li><a href="#art-06">Responsabilidad del usuario</a></li><li><a href="#art-07">Limitación de responsabilidad</a></li><li><a href="#art-08">Pagos, precios y facturación</a></li><li><a href="#art-09">Política de reembolsos</a></li><li><a href="#art-10">Calculadoras y estimaciones</a></li><li><a href="#art-11">Veracidad de la información y uso permitido</a></li><li><a href="#art-12">Entrega del documento y notificaciones</a></li><li><a href="#art-13">Capacidad legal</a></li><li><a href="#art-14">Protección de datos personales</a></li><li><a href="#art-15">Disponibilidad del servicio</a></li><li><a href="#art-16">Propiedad intelectual</a></li><li><a href="#art-17">Legislación aplicable</a></li></ol>
     </nav>
     <div class="legal__body">
@@ -167,88 +168,71 @@
         <p> El Chat Jurídico Inteligente de Justiexpress utiliza inteligencia artificial para generar respuestas, documentos, recomendaciones y orientación legal preliminar. Aunque determinados contenidos pueden ser revisados por abogados expertos, las respuestas generadas no constituyen asesoría jurídica definitiva ni sustituyen el análisis profesional individualizado de un abogado respecto de un caso concreto. </p>
       </section>
         <article class="legal__art" id="art-01">
-          <p class="mono">Artículo 01</p>
-          <h2>Objeto</h2>
+          <h2>Artículo 01. Objeto</h2>
           <p> Los presentes Términos y Condiciones regulan el acceso, navegación y utilización de la plataforma tecnológica operada por Justiexpress S.A.S., incluyendo el portal web, el Chat Jurídico Inteligente y los servicios digitales asociados. </p>
         </article>
         <article class="legal__art" id="art-02">
-          <p class="mono">Artículo 02</p>
-          <h2>Naturaleza del servicio</h2>
+          <h2>Artículo 02. Naturaleza del servicio</h2>
           <p> La plataforma constituye una herramienta tecnológica de asistencia jurídica basada en sistemas automatizados e inteligencia artificial, diseñada para facilitar información general, orientación preliminar y generación de documentos de apoyo. </p> <p> El servicio tiene carácter informativo y no garantiza resultados jurídicos, administrativos o judiciales específicos. </p>
         </article>
         <article class="legal__art" id="art-03">
-          <p class="mono">Artículo 03</p>
-          <h2>No constituye asesoría jurídica definitiva</h2>
+          <h2>Artículo 03. No constituye asesoría jurídica definitiva</h2>
           <p> Toda respuesta, recomendación, análisis, documento o contenido generado por la plataforma tiene fines exclusivamente informativos. </p> <ul> <li>No constituye concepto jurídico vinculante.</li> <li>No constituye asesoría jurídica definitiva.</li> <li>No sustituye la consulta profesional personalizada.</li> <li>No garantiza el éxito de actuaciones legales.</li> </ul>
         </article>
         <article class="legal__art" id="art-04">
-          <p class="mono">Artículo 04</p>
-          <h2>Intervención de abogados</h2>
+          <h2>Artículo 04. Intervención de abogados</h2>
           <p> Justiexpress podrá implementar procesos de revisión, supervisión o validación por abogados expertos respecto de determinados contenidos. </p> <p> Sin embargo, el usuario reconoce que los resultados continúan siendo generados mediante sistemas de inteligencia artificial, por lo que pueden existir errores, omisiones, interpretaciones divergentes o cambios normativos posteriores. </p>
         </article>
         <article class="legal__art" id="art-05">
-          <p class="mono">Artículo 05</p>
-          <h2>Ausencia de relación abogado-cliente</h2>
+          <h2>Artículo 05. Ausencia de relación abogado-cliente</h2>
           <p> El uso de la plataforma no crea por sí mismo una relación abogado-cliente entre el usuario y Justiexpress S.A.S., sus abogados, empleados, contratistas o representantes. </p> <p> Dicha relación únicamente podrá existir mediante acuerdo profesional independiente y expreso. </p>
         </article>
         <article class="legal__art" id="art-06">
-          <p class="mono">Artículo 06</p>
-          <h2>Responsabilidad del usuario</h2>
+          <h2>Artículo 06. Responsabilidad del usuario</h2>
           <p> El usuario es el único responsable de verificar la información obtenida, revisar los documentos generados y determinar su pertinencia para su situación particular. </p> <p> Todo uso, radicación, presentación, divulgación o ejecución de documentos generados mediante la plataforma se realiza bajo la exclusiva responsabilidad del usuario. </p>
         </article>
         <article class="legal__art" id="art-07">
-          <p class="mono">Artículo 07</p>
-          <h2>Limitación de responsabilidad</h2>
+          <h2>Artículo 07. Limitación de responsabilidad</h2>
           <p> En la máxima medida permitida por la legislación colombiana, Justiexpress S.A.S. no será responsable por daños directos, indirectos, incidentales, consecuenciales o cualquier perjuicio derivado de decisiones adoptadas por el usuario con fundamento en la información suministrada por la plataforma. </p> <ul> <li>Negación de solicitudes o recursos.</li> <li>Resultados judiciales desfavorables.</li> <li>Pérdidas económicas.</li> <li>Errores derivados de información incompleta suministrada por el usuario.</li> <li>Cambios legislativos o jurisprudenciales posteriores.</li> </ul>
         </article>
         <article class="legal__art" id="art-08">
-          <p class="mono">Artículo 08</p>
-          <h2>Pagos, precios y facturación</h2>
+          <h2>Artículo 08. Pagos, precios y facturación</h2>
           <p> Algunos servicios —como la generación de documentos y el uso de las calculadoras— tienen un costo, que se informa claramente en la plataforma antes de realizar el pago. El cobro es un pago único por cada documento o cálculo, sin suscripciones ni cobros recurrentes. </p> <p> Los pagos se procesan a través de pasarelas de pago de terceros (como Wompi). Justiexpress no almacena los datos de la tarjeta del usuario. Los precios pueden cambiar en cualquier momento; el precio aplicable será el mostrado en la plataforma al momento de la transacción. </p>
         </article>
         <article class="legal__art" id="art-09">
-          <p class="mono">Artículo 09</p>
-          <h2>Política de reembolsos</h2>
+          <h2>Artículo 09. Política de reembolsos</h2>
           <p> El usuario puede ver y revisar el documento o el resultado de la calculadora <strong>antes de pagar</strong>; el pago únicamente desbloquea su descarga y/o envío. </p> <p> Por tratarse de contenido digital personalizado y de entrega inmediata, una vez realizado el pago y desbloqueado o descargado el documento, no habrá lugar a reembolso, salvo que exista un fallo técnico atribuible a Justiexpress que impida la entrega del contenido pagado. Cualquier inconveniente con un pago puede reportarse a justiexpress@gmail.com. </p>
         </article>
         <article class="legal__art" id="art-10">
-          <p class="mono">Artículo 10</p>
-          <h2>Calculadoras y estimaciones</h2>
+          <h2>Artículo 10. Calculadoras y estimaciones</h2>
           <p> Las calculadoras (laboral, tributaria, y notarial y registral) ofrecen <strong>estimaciones referenciales</strong> calculadas a partir de los datos ingresados por el usuario. </p> <p> No constituyen una liquidación oficial, dictamen contable, tributario o notarial, ni reemplazan el cálculo de la autoridad competente, de un contador o de un abogado. Los valores reales pueden variar y el usuario es responsable de verificar los resultados antes de usarlos. </p>
         </article>
         <article class="legal__art" id="art-11">
-          <p class="mono">Artículo 11</p>
-          <h2>Veracidad de la información y uso permitido</h2>
+          <h2>Artículo 11. Veracidad de la información y uso permitido</h2>
           <p> El usuario se obliga a suministrar información veraz, completa y actualizada. Justiexpress no verifica la identidad del usuario ni la veracidad de la información suministrada, y no responde por errores derivados de información falsa, incompleta o inexacta. </p> <p> El usuario se compromete a usar la plataforma de forma lícita y a no utilizarla para fines fraudulentos, suplantar a terceros, generar documentos con fines ilícitos o vulnerar derechos de terceros. Justiexpress podrá suspender o restringir el acceso ante usos indebidos. </p>
         </article>
         <article class="legal__art" id="art-12">
-          <p class="mono">Artículo 12</p>
-          <h2>Entrega del documento y notificaciones</h2>
+          <h2>Artículo 12. Entrega del documento y notificaciones</h2>
           <p> Tras el pago, el documento queda disponible para descarga y puede enviarse al correo electrónico indicado por el usuario. Es responsabilidad del usuario proporcionar un correo válido y revisar su bandeja de entrada, incluida la carpeta de spam. </p> <p> Justiexpress no responde por fallos de entrega atribuibles a un correo incorrecto, lleno o a los filtros del proveedor de correo. Los documentos pueden contener campos por completar; el usuario debe revisarlos y completarlos antes de su uso, presentación o radicación. </p>
         </article>
         <article class="legal__art" id="art-13">
-          <p class="mono">Artículo 13</p>
-          <h2>Capacidad legal</h2>
+          <h2>Artículo 13. Capacidad legal</h2>
           <p> Al utilizar la plataforma, el usuario declara ser mayor de edad y contar con la capacidad legal necesaria para aceptar estos Términos y Condiciones y para contratar los servicios ofrecidos. </p>
         </article>
         <article class="legal__art" id="art-14">
-          <p class="mono">Artículo 14</p>
-          <h2>Protección de datos personales</h2>
+          <h2>Artículo 14. Protección de datos personales</h2>
           <p> El tratamiento de los datos personales del usuario se rige por la Política de Privacidad de Justiexpress S.A.S., disponible en <strong>justiexpress.com/PP.html</strong>, que el usuario declara conocer y aceptar al utilizar los servicios. </p> <p> Cuando el usuario se comunica con Justiexpress por WhatsApp o por otros canales de mensajería —incluso sin haber utilizado el Chat Jurídico Inteligente ni creado una cuenta—, el tratamiento de los datos que suministre por esos medios se rige igualmente por la Política de Privacidad, la cual declara conocer y aceptar al iniciar dicho contacto. </p>
         </article>
         <article class="legal__art" id="art-15">
-          <p class="mono">Artículo 15</p>
-          <h2>Disponibilidad del servicio</h2>
+          <h2>Artículo 15. Disponibilidad del servicio</h2>
           <p> Justiexpress podrá modificar, actualizar, suspender o descontinuar funcionalidades de la plataforma en cualquier momento y sin previo aviso. El servicio se presta "tal cual" y según disponibilidad, sin garantía de operación ininterrumpida o libre de errores. </p>
         </article>
         <article class="legal__art" id="art-16">
-          <p class="mono">Artículo 16</p>
-          <h2>Propiedad intelectual</h2>
+          <h2>Artículo 16. Propiedad intelectual</h2>
           <p> Todos los elementos visuales, tecnológicos, marcas, logotipos, contenidos, software, plantillas y desarrollos asociados a la plataforma son propiedad de Justiexpress S.A.S. o de sus respectivos titulares y se encuentran protegidos por la legislación aplicable. </p> <p> El documento generado es para uso del usuario; ello no transfiere derecho alguno sobre la plataforma, el software, las marcas ni las plantillas subyacentes. </p>
         </article>
         <article class="legal__art" id="art-17">
-          <p class="mono">Artículo 17</p>
-          <h2>Legislación aplicable</h2>
+          <h2>Artículo 17. Legislación aplicable</h2>
           <p> Los presentes términos se regirán e interpretarán conforme a las leyes de la República de Colombia. </p> <p> Cualquier controversia relacionada con el uso de la plataforma será sometida a la jurisdicción de las autoridades competentes de Colombia. </p>
         </article>
         <div class="legal__art"><p> Al acceder o utilizar chat.justiexpress.com, el usuario declara haber leído, entendido y aceptado íntegramente estos Términos y Condiciones. </p> <a href="https://chat.justiexpress.com/" target="_blank" rel="noopener noreferrer" class="btn btn--hero" > Ir al Chat Jurídico Inteligente </a></div>
@@ -311,17 +295,19 @@
       </nav>
     </div>
     <div class="footer__legal">
-      <p>© 2026 Justiexpress S.A.S. · Justiexpress es una plataforma tecnológica de asistencia jurídica: sus documentos y cálculos se generan con inteligencia artificial, no constituyen asesoría jurídica definitiva ni crean una relación abogado-cliente, y no incluyen representación judicial.</p>
-      <nav aria-label="Legal">
-        <a href="/TyC.html">Términos y condiciones</a>
-        <a href="/PP.html">Política de privacidad</a>
-      </nav>
+      <p class="footer__note"><span class="footer__copy">© 2026 Justiexpress S.A.S.</span> Justiexpress es una plataforma tecnológica de asistencia jurídica: sus documentos y cálculos se generan con inteligencia artificial, no constituyen asesoría jurídica definitiva ni crean una relación abogado-cliente, y no incluyen representación judicial.</p>
+      <div class="footer__end">
+        <nav aria-label="Legal" class="footer__docs">
+          <a href="/TyC.html">Términos y condiciones</a>
+          <a href="/PP.html">Política de privacidad</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Tema de color">
+          <button type="button" data-theme-set="light" aria-pressed="true">Claro</button>
+          <button type="button" data-theme-set="dark" aria-pressed="false">Oscuro</button>
+        </div>
+      </div>
     </div>
   </div>
-<div class="theme-switch theme-switch--float" role="group" aria-label="Tema de color">
-  <button type="button" data-theme-set="light" aria-pressed="true" aria-label="Modo claro"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><span>Claro</span></button>
-  <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Modo oscuro"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-moon"/></svg><span>Oscuro</span></button>
-</div>
 </footer>
 <!-- /@partial -->
 </body>

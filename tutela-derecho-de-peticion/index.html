@@ -8,7 +8,7 @@
   <meta name="keywords" content="tutela por derecho de peticion, no me respondieron el derecho de peticion, tutela cuando no responden, respuesta evasiva derecho de peticion, silencio administrativo tutela, plazo derecho de peticion" />
   <link rel="canonical" href="https://www.justiexpress.com/tutela-derecho-de-peticion/" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-  <meta name="theme-color" content="#F5F2EA" />
+  <meta name="theme-color" content="#F5F9F7" />
   <!-- Página por DOCUMENTO (oct 2026). Plantilla y reglas: docs/pagina-por-documento.md.
        Sin gtag: las campañas de Ads van directo al chat. -->
 
@@ -36,9 +36,9 @@
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-300.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin />
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css" />
   <script src="/main.js" defer></script>
@@ -225,12 +225,12 @@
   }
   </script>
 </head>
-<body data-categoria="tutela" data-plantilla="accion-tutela-peticion" data-origen="organico-tutela-peticion">
+<body data-categoria="tutela" data-plantilla="accion-tutela-peticion" data-origen="organico-tutela-peticion" data-familia="servicio">
 <!-- @partial nav -->
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="nav" id="nav">
   <div class="wrap nav__bar">
-    <a href="/" class="nav__brand" aria-label="Justiexpress · Tu Caso Legal — inicio">
+    <a href="/" class="nav__brand" aria-label="Justiexpress, Tu Caso Legal: inicio">
       <picture>
         <source type="image/webp" srcset="/assets/logo-76.webp 2x, /assets/logo-114.webp 3x" />
         <img src="/assets/logo-76.png" width="74" height="34" alt="Justiexpress · Tu Caso Legal" />
@@ -242,39 +242,39 @@
         <li><a class="nav__link" href="/derecho-de-peticion/">Petición</a></li>
         <li><a class="nav__link" href="/desacato/">Desacato</a></li>
         <li class="nav__menu" data-menu>
-          <button class="nav__link" type="button" aria-expanded="false" aria-controls="menu-calc">Calculadoras <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-chevron"/></svg></button>
+          <button class="nav__link" type="button" aria-expanded="false" aria-controls="menu-calc">Calculadoras <svg class="icon nav__chev" aria-hidden="true"><use href="/assets/icons.svg#i-chevron"/></svg></button>
           <ul class="nav__pop" id="menu-calc">
-            <li><a href="/calculadora-laboral/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-case"/></svg><strong>Laboral</strong><span>Liquidación, cesantías, prima</span></a></li>
-            <li><a href="/calculadora-tributaria/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-percent"/></svg><strong>Tributaria</strong><span>Renta F-210 y retención</span></a></li>
-            <li><a href="/calculadora-notarial/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-house"/></svg><strong>Notarial y registral</strong><span>Gastos de escritura</span></a></li>
-            <li class="nav__pop-pitch"><a href="https://chat.justiexpress.com/pitch/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-play"/></svg><strong>Míralas en acción</strong><span>Las 6 herramientas, con informes de ejemplo</span></a></li>
+            <li><a href="/calculadora-laboral/"><strong>Laboral</strong><span>Liquidación, cesantías, prima</span></a></li>
+            <li><a href="/calculadora-tributaria/"><strong>Tributaria</strong><span>Renta F-210 y retención</span></a></li>
+            <li><a href="/calculadora-notarial/"><strong>Notarial y registral</strong><span>Gastos de escritura</span></a></li>
+            <li class="nav__pop-pitch"><a href="https://chat.justiexpress.com/pitch/"><strong>Míralas en acción</strong><span>Las 6 herramientas, con informes de ejemplo</span></a></li>
           </ul>
         </li>
         <li><a class="nav__link" href="/vivienda/">Vivienda</a></li>
       </ul>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso <svg class="icon icon--go" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
-      <button class="nav__burger" type="button" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span></span></button>
+      <a class="btn btn--primary btn--sm nav__go" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso</a>
+      <button class="nav__burger" type="button" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer">Menú</button>
     </div>
   </div>
   <div class="nav__drawer" id="drawer">
-    <div class="wrap">
-      <span class="mono">Documentos</span>
+    <div class="wrap nav__drawer-in">
+      <p class="nav__group">Documentos</p>
       <ul>
-        <li><a href="/accion-de-tutela/">Acción de tutela <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/derecho-de-peticion/">Derecho de petición <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/desacato/">Incidente de desacato <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
+        <li><a href="/accion-de-tutela/">Acción de tutela</a></li>
+        <li><a href="/derecho-de-peticion/">Derecho de petición</a></li>
+        <li><a href="/desacato/">Incidente de desacato</a></li>
       </ul>
-      <span class="mono">Calculadoras y vivienda</span>
+      <p class="nav__group">Calculadoras y vivienda</p>
       <ul>
-        <li><a href="/calculadora-laboral/">Calculadora laboral <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/calculadora-tributaria/">Calculadora tributaria <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/calculadora-notarial/">Calculadora notarial <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="/vivienda/">Vivienda y arriendo <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
-        <li><a href="https://chat.justiexpress.com/pitch/">Las herramientas en acción <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
+        <li><a href="/calculadora-laboral/">Calculadora laboral</a></li>
+        <li><a href="/calculadora-tributaria/">Calculadora tributaria</a></li>
+        <li><a href="/calculadora-notarial/">Calculadora notarial</a></li>
+        <li><a href="/vivienda/">Vivienda y arriendo</a></li>
+        <li><a href="https://chat.justiexpress.com/pitch/">Las herramientas en acción</a></li>
       </ul>
-      <a class="btn btn--primary" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso <svg class="icon icon--go" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+      <a class="btn btn--primary" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso</a>
     </div>
   </div>
 </header>
@@ -290,78 +290,65 @@
     </ol>
   </nav>
 
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero hero--servicio" aria-labelledby="hero-title">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow mono">Derecho de petición · Art. 23 C.P. · Art. 14 Ley 1755 de 2015</p>
-        <h1 class="hero__title" id="hero-title">Tutela cuando <em class="hl hl--draw">no te responden</em></h1>
-        <p class="hero__lede">Radicaste un derecho de petición, venció el plazo y nadie contestó. O contestaron algo que no resuelve nada. En los dos casos procede la tutela: el derecho de petición es fundamental y la respuesta no es un favor, es una obligación. El juez falla en <strong>diez días hábiles</strong> y suele dar a la entidad 48 horas para responder. No necesitas abogado ni pagar nada para radicarla. <strong>El asistente redacta la tutela en minutos y pagas $19.900 COP solo cuando está lista.</strong></p>
+        <h1 class="hero__title" id="hero-title">Tutela cuando no te responden</h1>
+        <p class="hero__lede hero__lede--largo">Radicaste un derecho de petición, venció el plazo y nadie contestó. O contestaron algo que no resuelve nada. En los dos casos procede la tutela: el derecho de petición es fundamental y la respuesta no es un favor, es una obligación. El juez falla en <strong>diez días hábiles</strong> y suele dar a la entidad 48 horas para responder. No necesitas abogado ni pagar nada para radicarla. <strong>El asistente redacta la tutela en minutos y pagas $19.900 COP solo cuando está lista.</strong></p>
         <div class="hero__cta">
-          <a class="btn btn--primary btn--lg" href="https://chat.justiexpress.com/?categoria=tutela" data-chat>Armar mi tutela <svg class="icon icon--go" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+          <a class="btn btn--primary btn--lg" href="https://chat.justiexpress.com/?categoria=tutela" data-chat>Armar mi tutela</a>
           <a class="btn btn--ghost btn--lg" href="https://api.whatsapp.com/send?phone=573185725324&amp;text=Hola%20Justiexpress%2C%20no%20me%20respondieron%20un%20derecho%20de%20petici%C3%B3n" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" aria-hidden="true"><use href="/assets/icons.svg#i-wa"/></svg> Preguntar por WhatsApp</a>
         </div>
-        <div class="receipt">
-          <span class="receipt__label mono">Precio de la tutela</span>
-          <span class="receipt__price">$19.900<small>COP</small></span>
-          <span class="receipt__terms"><strong>Pago único</strong>, sin costos ocultos.<br />Nequi, Bancolombia, PSE o Daviplata.</span>
-        </div>
-        <ul class="hero__trust"><li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-clock"/></svg>El juez falla en 10 días</li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-shield"/></svg>Sin abogado ni notaría</li><li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-map"/></svg>Todo Colombia</li></ul>
-        <p class="actualizado mono">Actualizado el <time datetime="2026-10-27">27 de octubre de 2026</time></p>
       </div>
-
       <div class="doc-stage" role="img" aria-label="Ejemplo: a partir del mensaje «Radiqué una petición hace dos meses y no me han contestado», el asistente redacta la tutela por violación del derecho de petición">
-        <div class="stack">
-          <div class="sheet sheet--back sheet--b2" aria-hidden="true"></div>
-          <div class="sheet sheet--back sheet--b1" aria-hidden="true"></div>
-          <div class="sheet" aria-hidden="true">
+        <div class="note" aria-hidden="true"><small>Tu mensaje</small>Radiqué una petición hace dos meses y no me han contestado</div>
+        <div class="sheet" aria-hidden="true">
           <div class="sheet__head"><span>Folio 1 de 4</span><span>Bucaramanga</span></div>
           <p class="sheet__to">Señor<br />Juez de Tutela (reparto)</p>
-          <p class="sheet__ref">Ref.: <b>Acción de tutela · Derecho de petición</b></p>
+          <p class="sheet__ref">Ref.: <b>Acción de tutela, Derecho de petición</b></p>
           <dl class="sheet__meta"><dt>Accionante</dt><dd>Marta L. Rueda</dd><dt>Radicado</dt><dd>2026-884213</dd><dt>Plazo</dt><dd>Vencido</dd></dl>
           <p class="sheet__h">Hechos</p>
-          <span class="ln ln--90" style="--i:0"></span>
-          <span class="ln ln--80" style="--i:1"></span>
-          <span class="ln ln--60" style="--i:2"></span>
           <p class="sheet__h">Pretensiones</p>
-          <span class="ln ln--90" style="--i:3"></span>
-          <span class="ln ln--45" style="--i:4"></span>
           <div class="sheet__cite"><span>Art. 23 C.P.</span><span>T-301/98</span><span>T-357/18</span></div>
           </div>
-          <div class="note" aria-hidden="true"><small>Tu mensaje</small>Radiqué una petición hace dos meses y no me han contestado</div>
-          <div class="seal" style="--n:5" aria-hidden="true">
-            <svg viewBox="0 0 140 140"><defs><radialGradient id="wax" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#dd6a4c"/><stop offset=".5" stop-color="#a63a22"/><stop offset="1" stop-color="#6a220f"/></radialGradient><radialGradient id="wax-in" cx="60%" cy="70%" r="70%"><stop offset="0" stop-color="#8f2e18"/><stop offset="1" stop-color="#b8472b"/></radialGradient><path id="seal-c" d="M70 70m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><path d="M135.3 70.0 L135.4 75.7 L133.0 81.1 L129.7 86.0 L127.5 90.9 L126.5 96.3 L125.0 101.7 L121.4 106.0 L116.4 109.0 L111.7 111.7 L107.9 115.1 L104.3 119.0 L100.3 122.4 L95.9 125.6 L91.5 129.1 L86.9 133.0 L81.6 135.7 L75.7 135.3 L70.0 132.7 L64.7 130.1 L59.5 129.3 L54.1 129.3 L48.8 128.2 L44.2 125.4 L40.0 121.9 L35.7 119.0 L31.0 116.5 L26.7 113.3 L22.9 109.5 L19.0 105.7 L14.3 102.2 L9.8 98.1 L7.5 92.8 L8.2 86.6 L10.2 80.5 L11.3 75.1 L10.6 70.0 L9.7 64.7 L10.1 59.4 L11.5 54.3 L12.8 49.2 L13.9 43.8 L15.7 38.7 L18.9 34.2 L22.5 30.1 L25.5 25.5 L28.2 20.2 L32.0 15.7 L37.5 13.8 L43.9 14.1 L49.9 14.7 L54.9 13.7 L59.7 11.7 L64.8 10.1 L70.0 9.4 L75.4 8.8 L80.9 8.0 L86.6 8.0 L91.9 9.8 L96.5 13.2 L101.0 16.4 L106.1 18.4 L111.6 20.5 L115.8 24.2 L118.0 29.8 L118.9 35.8 L120.4 40.9 L123.1 45.2 L126.0 49.6 L128.4 54.4 L130.5 59.3 L133.1 64.5Z" fill="url(#wax)"/><circle cx="70" cy="70" r="52" fill="url(#wax-in)"/><circle cx="70" cy="70" r="52" fill="none" stroke="#f4c3b0" stroke-opacity=".45" stroke-width="1.4"/><circle cx="70" cy="70" r="31" fill="none" stroke="#f4c3b0" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 3"/><text fill="#fde7dd"><textPath href="#seal-c">LISTO PARA RADICAR · JUSTIEXPRESS ·</textPath></text><path d="m56 71 10 10 20-22" fill="none" stroke="#fde7dd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="52" cy="40" rx="20" ry="9" fill="#fff" opacity=".16" transform="rotate(-30 52 40)"/></svg>
-          </div>
-        </div>
-        <div class="stage-shadow" aria-hidden="true"></div>
       </div>
     </div>
   </section>
+  <div class="ficha-banda ficha-banda--servicio">
+    <div class="wrap">
+      <dl class="ficha">
+        <div class="ficha__item ficha__item--precio"><dt>Precio de la tutela</dt><dd><span class="ficha__cifra">$19.900<small>COP</small></span><span class="ficha__nota"><strong>Pago único</strong>, sin costos ocultos.<br />Nequi, Bancolombia, PSE o Daviplata.</span></dd></div>
+        <div class="ficha__item"><dt>Referencia</dt><dd><span>Derecho de petición</span><span>Art. 23 C.P.</span><span>Art. 14 Ley 1755 de 2015</span></dd></div>
+        <div class="ficha__item"><dt>Condiciones</dt><dd><ul><li>El juez falla en 10 días</li><li>Sin abogado ni notaría</li><li>Todo Colombia</li></ul></dd></div>
+        <div class="ficha__item"><dt>Actualizado</dt><dd><time datetime="2026-10-27">27 de octubre de 2026</time></dd></div>
+      </dl>
+    </div>
+  </div>
 
   <section class="section" id="cuando" aria-labelledby="cuando-title">
     <div class="wrap">
       <header class="head">
-        <p class="head__kicker mono"><b>§ 01</b> Cuándo procede</p>
-        <h2 class="h2" id="cuando-title">No es solo <em>el silencio</em>.</h2>
+        <h2 class="h2" id="cuando-title">No es solo el silencio.</h2>
         <p class="head__intro">La mayoría cree que la tutela solo sirve si no contestaron nada. Son cuatro situaciones, y en las cuatro el derecho de petición está vulnerado.</p>
       </header>
       <ul class="cases" role="list">
         <li class="case">
-          <span class="case__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-clock"/></svg></span>
+          
           <h3>Venció el plazo y no contestaron</h3>
           <p>El caso clásico. Desde la fecha de radicación corrió el término y no hubo respuesta de ninguna clase.</p>
         </li>
         <li class="case">
-          <span class="case__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-people"/></svg></span>
+          
           <h3>Contestaron sin resolver</h3>
           <p>Te acusaron recibo, te dijeron que «está en trámite» o te respondieron otra cosa. Una contestación que no atiende lo pedido equivale a no responder.</p>
         </li>
         <li class="case">
-          <span class="case__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check-c"/></svg></span>
+          
           <h3>Respondieron pero no te avisaron</h3>
           <p>La respuesta tiene que llegarte. Si la profirieron y quedó archivada sin notificártela, el derecho sigue sin satisfacerse.</p>
         </li>
         <li class="case">
-          <span class="case__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-shield"/></svg></span>
+          
           <h3>Te mandaron de una oficina a otra</h3>
           <p>Si la entidad no era la competente, su deber era remitir la petición a quien sí lo fuera y avisarte, no devolvértela.</p>
         </li>
@@ -372,8 +359,7 @@
   <section class="section section--alt" id="fundamento" aria-labelledby="fundamento-title">
     <div class="wrap">
       <header class="head">
-        <p class="head__kicker mono"><b>§ 02</b> Fundamento legal</p>
-        <h2 class="h2" id="fundamento-title">Quince días, <em>salvo norma especial</em>.</h2>
+        <h2 class="h2" id="fundamento-title">Quince días, salvo norma especial.</h2>
       </header>
       <div class="law">
         <p class="law__art">Art. 14<small>Ley 1755 de 2015</small></p>
@@ -389,8 +375,7 @@
   <section class="section" id="corte" aria-labelledby="corte-title">
     <div class="wrap">
       <header class="head">
-        <p class="head__kicker mono"><b>§ 03</b> Qué dice la Corte</p>
-        <h2 class="h2" id="corte-title">Responder <em>no es acusar recibo</em>.</h2>
+        <h2 class="h2" id="corte-title">Responder no es acusar recibo.</h2>
         <p class="head__intro">Estas tres reglas son las que ganan la tutela, y las tres están en providencias de la Corte Constitucional que puedes citar por su número.</p>
       </header>
       <ol class="anatomy__list" role="list"><li><h3>El derecho incluye el resultado, no solo el trámite</h3><p>En la Sentencia T-301 de 1998 la Corte dijo que el derecho de petición involucra «no solo la posibilidad de acudir ante la administración, sino que supone, además, un resultado de ésta, que se manifiesta en la obtención de una pronta resolución», y agregó: «Sin este último elemento, el derecho de petición no se realiza, pues es esencial al mismo».</p></li><li><h3>El silencio administrativo no es una respuesta</h3><p>La misma sentencia es tajante: «El silencio administrativo no puede ser entendido como resolución o pronunciamiento de la administración, ya que éste no define ni material ni sustancialmente la solicitud de quien propone la petición». Que haya operado el silencio no libera a la entidad de contestar.</p></li><li><h3>La respuesta tiene seis atributos</h3><p>Según la Sentencia T-357 de 2018, el núcleo esencial del derecho se concreta en «una resolución pronta y oportuna de la cuestión que se solicita, una respuesta de fondo y su notificación», y no hay vulneración solo cuando la contestación es «oportuna, de fondo, clara, precisa, congruente» y se pone en conocimiento del peticionario. Si falta uno de esos atributos, la petición sigue sin responderse.</p></li></ol>
@@ -400,28 +385,27 @@
   <section class="section section--alt" id="anexos" aria-labelledby="anexos-title">
     <div class="wrap">
       <header class="head">
-        <p class="head__kicker mono"><b>§ 04</b> Qué anexar</p>
-        <h2 class="h2" id="anexos-title">Con el radicado <em>basta</em>.</h2>
+        <h2 class="h2" id="anexos-title">Con el radicado basta.</h2>
         <p class="head__intro">El formulario te muestra esta lista y marcas lo que tengas. Lo único que de verdad importa es poder fechar cuándo empezó a correr el término.</p>
       </header>
       <ul class="cases" role="list">
         <li class="case">
-          <span class="case__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check-c"/></svg></span>
+          
           <h3>La petición que radicaste</h3>
           <p>Copia del escrito, para que el juez vea exactamente qué pediste y pueda ordenar que eso se resuelva.</p>
         </li>
         <li class="case">
-          <span class="case__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-clock"/></svg></span>
+          
           <h3>La constancia de radicado</h3>
           <p>El número, el sello o el acuse de recibo del correo. Es lo que acredita la fecha cierta desde la cual corre el plazo.</p>
         </li>
         <li class="case">
-          <span class="case__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-people"/></svg></span>
+          
           <h3>La respuesta evasiva, si la hubo</h3>
           <p>Sirve a tu favor, no en contra: de su contenido se desprende que no resolvió el fondo, y eso es justamente lo que se alega.</p>
         </li>
         <li class="case">
-          <span class="case__icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-shield"/></svg></span>
+          
           <h3>¿No tienes nada?</h3>
           <p>También es una opción. El escrito pide entonces que sea la entidad quien acredite si respondió y cuándo, porque es ella la que tiene el expediente.</p>
         </li>
@@ -432,18 +416,16 @@
   <section class="section" id="radicar" aria-labelledby="radicar-title">
     <div class="wrap">
       <header class="head">
-        <p class="head__kicker mono"><b>§ 05</b> Cómo radicarla</p>
-        <h2 class="h2" id="radicar-title">Ante cualquier juez <em>y gratis</em>.</h2>
+        <h2 class="h2" id="radicar-title">Ante cualquier juez y gratis.</h2>
       </header>
-      <ol class="steps" role="list" style="--cols:4"><li class="step"><span class="step__n" aria-hidden="true">1</span><h3>Busca la fecha del radicado</h3><p>Es el dato que ancla todo el escrito. Si no recuerdas el número exacto, una fecha aproximada ya sirve para empezar el formulario.</p></li><li class="step"><span class="step__n" aria-hidden="true">2</span><h3>Radícala donde te quede</h3><p>La tutela se presenta ante cualquier juez, sin reparto previo ni abogado. Hoy casi todos los despachos reciben por correo electrónico; también puedes llevarla impresa.</p></li><li class="step"><span class="step__n" aria-hidden="true">3</span><h3>Guarda la constancia</h3><p>Te llega un correo con el radicado del juzgado. Guárdalo: es con lo que haces seguimiento y, si hace falta, el incidente de desacato.</p></li><li class="step"><span class="step__n" aria-hidden="true">4</span><h3>Si fallan a tu favor y no cumplen</h3><p>El juez ordena responder en un plazo corto. Si la entidad lo incumple, el paso siguiente es el <a href="/desacato/">incidente de desacato</a>, que puede terminar en arresto y multa.</p></li></ol>
+      <ol class="steps" role="list"><li class="step"><span class="step__n" aria-hidden="true">1</span><h3>Busca la fecha del radicado</h3><p>Es el dato que ancla todo el escrito. Si no recuerdas el número exacto, una fecha aproximada ya sirve para empezar el formulario.</p></li><li class="step"><span class="step__n" aria-hidden="true">2</span><h3>Radícala donde te quede</h3><p>La tutela se presenta ante cualquier juez, sin reparto previo ni abogado. Hoy casi todos los despachos reciben por correo electrónico; también puedes llevarla impresa.</p></li><li class="step"><span class="step__n" aria-hidden="true">3</span><h3>Guarda la constancia</h3><p>Te llega un correo con el radicado del juzgado. Guárdalo: es con lo que haces seguimiento y, si hace falta, el incidente de desacato.</p></li><li class="step"><span class="step__n" aria-hidden="true">4</span><h3>Si fallan a tu favor y no cumplen</h3><p>El juez ordena responder en un plazo corto. Si la entidad lo incumple, el paso siguiente es el <a href="/desacato/">incidente de desacato</a>, que puede terminar en arresto y multa.</p></li></ol>
     </div>
   </section>
 
   <section class="section section--alt" id="recibes" aria-labelledby="recibes-title">
     <div class="wrap">
       <header class="head">
-        <p class="head__kicker mono"><b>§ 06</b> Qué recibes</p>
-        <h2 class="h2" id="recibes-title">Una tutela <em>con todas sus partes</em>.</h2>
+        <h2 class="h2" id="recibes-title">Una tutela con todas sus partes.</h2>
       </header>
       <ol class="anatomy__list" role="list"><li><h3>Encabezado y derecho vulnerado</h3><p>Dirigida al juez de reparto, con tus datos, la entidad accionada y el derecho fundamental de petición identificado como el vulnerado.</p></li><li><h3>Hechos</h3><p>Numerados: qué radicaste, por qué medio, en qué fecha, qué pediste exactamente y cuál era el término que tenía la entidad.</p></li><li><h3>Pretensiones</h3><p>Que se ordene resolver de manera inmediata, clara, de fondo y congruente la petición radicada, con la fecha y el medio concretos.</p></li><li><h3>Fundamentos y jurisprudencia</h3><p>Los artículos 23 y 86 de la Constitución, el Decreto 2591 de 1991 y la Ley 1755 de 2015, más las providencias citadas textualmente.</p></li><li><h3>Juramento, pruebas y notificaciones</h3><p>La manifestación de que no has presentado otra tutela por los mismos hechos, la relación de anexos y tu correo para notificaciones.</p></li><li><h3>Y además, la guía de radicación</h3><p>Un segundo PDF con el paso a paso para presentarla. Va incluido en el mismo pago.</p></li></ol>
     </div>
@@ -452,8 +434,7 @@
   <section class="section" id="preguntas" aria-labelledby="faq-title">
     <div class="wrap faq">
       <div class="faq__side">
-        <p class="mono" style="color:var(--teal)">§ 07 Preguntas frecuentes</p>
-        <h2 class="h2" id="faq-title" style="margin-top:12px">Lo que todos <em>preguntan</em>.</h2>
+        <h2 class="h2" id="faq-title">Lo que todos preguntan.</h2>
         <p>¿Tu duda no está aquí? Pregúntale al asistente en el chat o escríbenos por WhatsApp.</p>
         <a class="btn btn--ghost" href="https://api.whatsapp.com/send?phone=573185725324&amp;text=Hola%20Justiexpress%2C%20no%20me%20respondieron%20un%20derecho%20de%20petici%C3%B3n" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" aria-hidden="true"><use href="/assets/icons.svg#i-wa"/></svg> Preguntar por WhatsApp</a>
       </div>
@@ -473,13 +454,12 @@
   <section class="section section--tight" aria-labelledby="rel-title">
     <div class="wrap">
       <header class="head">
-        <p class="head__kicker mono"><b>§ 08</b> Sigue tu caso</p>
-        <h2 class="h2" id="rel-title">También te <em>puede servir</em>.</h2>
+        <h2 class="h2" id="rel-title">También te puede servir.</h2>
       </header>
-      <ul class="related" role="list"><li><a href="/derecho-de-peticion/"><span class="mono">Antes de la tutela</span><strong>Derecho de petición</strong><span>Cómo se redacta, ante quién y cuánto tienen para responder.</span></a></li><li><a href="/desacato/"><span class="mono">Si no cumplen el fallo</span><strong>Incidente de desacato</strong><span>Para exigir que cumplan la tutela que ya ganaste.</span></a></li><li><a href="/derecho-de-peticion-eps/"><span class="mono">Caso frecuente</span><strong>Derecho de petición a la EPS</strong><span>Historia clínica, autorizaciones y negativas sin motivar.</span></a></li></ul>
+      <ul class="related" role="list"><li><a href="/derecho-de-peticion/"><strong>Derecho de petición</strong><span class="related__k">Antes de la tutela</span><span>Cómo se redacta, ante quién y cuánto tienen para responder.</span></a></li><li><a href="/desacato/"><strong>Incidente de desacato</strong><span class="related__k">Si no cumplen el fallo</span><span>Para exigir que cumplan la tutela que ya ganaste.</span></a></li><li><a href="/derecho-de-peticion-eps/"><strong>Derecho de petición a la EPS</strong><span class="related__k">Caso frecuente</span><span>Historia clínica, autorizaciones y negativas sin motivar.</span></a></li></ul>
 
       <aside class="fuentes" aria-labelledby="fuentes-title">
-        <h3 id="fuentes-title" class="mono">Fuentes</h3>
+        <h3 id="fuentes-title">Fuentes</h3>
         <ul>
           <li><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65334" target="_blank" rel="noopener">Ley 1755 de 2015, que regula el derecho de petición (artículo 14, términos de respuesta)</a></li>
           <li><a href="https://www.corteconstitucional.gov.co/relatoria/1998/T-301-98.htm" target="_blank" rel="noopener">Corte Constitucional, Sentencia T-301 de 1998 (pronta resolución y silencio administrativo)</a></li>
@@ -494,12 +474,12 @@
     <div class="wrap">
       <div class="closing__panel">
         <div>
-          <p class="mono">$19.900 COP · pago único</p>
-          <h2 id="closing-title">Que te respondan, <em>por escrito.</em></h2>
+          <h2 id="closing-title">Que te respondan, por escrito.</h2>
           <p>Responde unas preguntas sobre tu petición y radica hoy la tutela ante el juez.</p>
         </div>
         <div class="closing__actions">
-          <a class="btn btn--primary btn--lg" href="https://chat.justiexpress.com/?categoria=tutela" data-chat>Armar mi tutela <svg class="icon icon--go" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+          <p class="closing__precio"><span>$19.900 COP</span><span>pago único</span></p>
+          <a class="btn btn--primary btn--lg" href="https://chat.justiexpress.com/?categoria=tutela" data-chat>Armar mi tutela</a>
           <a class="btn btn--ghost btn--lg" href="https://api.whatsapp.com/send?phone=573185725324&amp;text=Hola%20Justiexpress%2C%20no%20me%20respondieron%20un%20derecho%20de%20petici%C3%B3n" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" aria-hidden="true"><use href="/assets/icons.svg#i-wa"/></svg> Escribir por WhatsApp</a>
           <span class="closing__fine">Pagas solo cuando el documento está redactado</span>
         </div>
@@ -564,21 +544,26 @@
       </nav>
     </div>
     <div class="footer__legal">
-      <p>© 2026 Justiexpress S.A.S. · Justiexpress es una plataforma tecnológica de asistencia jurídica: sus documentos y cálculos se generan con inteligencia artificial, no constituyen asesoría jurídica definitiva ni crean una relación abogado-cliente, y no incluyen representación judicial.</p>
-      <nav aria-label="Legal">
-        <a href="/TyC.html">Términos y condiciones</a>
-        <a href="/PP.html">Política de privacidad</a>
-      </nav>
+      <p class="footer__note"><span class="footer__copy">© 2026 Justiexpress S.A.S.</span> Justiexpress es una plataforma tecnológica de asistencia jurídica: sus documentos y cálculos se generan con inteligencia artificial, no constituyen asesoría jurídica definitiva ni crean una relación abogado-cliente, y no incluyen representación judicial.</p>
+      <div class="footer__end">
+        <nav aria-label="Legal" class="footer__docs">
+          <a href="/TyC.html">Términos y condiciones</a>
+          <a href="/PP.html">Política de privacidad</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Tema de color">
+          <button type="button" data-theme-set="light" aria-pressed="true">Claro</button>
+          <button type="button" data-theme-set="dark" aria-pressed="false">Oscuro</button>
+        </div>
+      </div>
     </div>
   </div>
-<div class="theme-switch theme-switch--float" role="group" aria-label="Tema de color">
-  <button type="button" data-theme-set="light" aria-pressed="true" aria-label="Modo claro"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><span>Claro</span></button>
-  <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Modo oscuro"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-moon"/></svg><span>Oscuro</span></button>
-</div>
 </footer>
 <!-- /@partial -->
 <!-- @partial fab {"wa": "Hola%20Justiexpress%2C%20no%20me%20respondieron%20un%20derecho%20de%20petici%C3%B3n"} -->
-<a class="fab-wa" href="https://api.whatsapp.com/send?phone=573185725324&amp;text=Hola%20Justiexpress%2C%20no%20me%20respondieron%20un%20derecho%20de%20petici%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><svg class="icon icon--fill" aria-hidden="true"><use href="/assets/icons.svg#i-wa"/></svg></a>
+<div class="barra" id="barra">
+  <a class="btn btn--primary barra__go" href="https://chat.justiexpress.com/" data-chat>Empezar mi caso</a>
+  <a class="btn btn--line barra__wa" href="https://api.whatsapp.com/send?phone=573185725324&amp;text=Hola%20Justiexpress%2C%20no%20me%20respondieron%20un%20derecho%20de%20petici%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><svg class="icon icon--fill" aria-hidden="true"><use href="/assets/icons.svg#i-wa"/></svg><span>WhatsApp</span></a>
+</div>
 <!-- /@partial -->
 </body>
 </html>

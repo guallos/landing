@@ -69,7 +69,7 @@ El juez tiene diez días para fallar (artículo 29 del Decreto 2591 de 1991). Si
 
 **¿Tengo que presentar primero un derecho de petición?**
 
-No hace falta un derecho de petición formal. Sí debe existir una solicitud ante la EPS —la orden médica radicada o la autorización pedida— que fue negada, demorada o no respondida. Si no tienes la negación por escrito, igual puedes presentarla: la EPS debe rendirle un informe al juez y, si no lo hace, los hechos se tienen por ciertos (artículo 20 del Decreto 2591).
+No hace falta un derecho de petición formal. Sí debe existir una solicitud ante la EPS (la orden médica radicada o la autorización pedida) que fue negada, demorada o no respondida. Si no tienes la negación por escrito, igual puedes presentarla: la EPS debe rendirle un informe al juez y, si no lo hace, los hechos se tienen por ciertos (artículo 20 del Decreto 2591).
 
 **¿La tutela va contra la EPS o contra la IPS?**
 
@@ -77,7 +77,7 @@ Contra la EPS, que es la responsable de garantizar el servicio. Si la EPS ya aut
 
 **¿Puedo presentarla por mi hijo o por un familiar?**
 
-Sí. Por un menor de edad la presenta su madre, su padre o su representante. Por un adulto que no está en condiciones de defenderse por sí mismo —por ejemplo, por su estado de salud—, un familiar puede actuar como agente oficioso (artículo 10 del Decreto 2591). El escrito lo declara expresamente.
+Sí. Por un menor de edad la presenta su madre, su padre o su representante. Por un adulto que no está en condiciones de defenderse por sí mismo (por ejemplo, por su estado de salud), un familiar puede actuar como agente oficioso (artículo 10 del Decreto 2591). El escrito lo declara expresamente.
 
 **¿Qué pasa si gano y la EPS no cumple?**
 
@@ -275,7 +275,7 @@ Sí. El artículo 32 de la Ley 1755 de 2015 permite ejercer el derecho de petici
 
 **¿En cuánto tiempo tiene que responder la EPS?**
 
-Quince (15) días hábiles como regla general, diez (10) si pediste documentos o información —como la historia clínica— y treinta (30) si elevaste una consulta. Son los términos del artículo 14 de la Ley 1755 de 2015.
+Quince (15) días hábiles como regla general, diez (10) si pediste documentos o información (como la historia clínica) y treinta (30) si elevaste una consulta. Son los términos del artículo 14 de la Ley 1755 de 2015.
 
 **¿Cómo pido mi historia clínica?**
 
@@ -455,7 +455,7 @@ Es una ley estatutaria, publicada el 29 de octubre de 2021, que modifica la Ley 
 
 **¿Sigue vigente el «borrón y cuenta nueva»?**
 
-No. Era el régimen de transición del artículo 9 de la Ley 2157: quien extinguía sus obligaciones dentro de los doce meses siguientes a la vigencia de la ley salía del reporte a los seis meses del pago, y algunos grupos —mipymes, pequeños productores agropecuarios, deudores del Icetex— salían de inmediato. Ese plazo venció en octubre de 2022. Hoy rige la regla permanente del artículo 13 de la Ley 1266, tal como la modificó la Ley 2157.
+No. Era el régimen de transición del artículo 9 de la Ley 2157: quien extinguía sus obligaciones dentro de los doce meses siguientes a la vigencia de la ley salía del reporte a los seis meses del pago, y algunos grupos (mipymes, pequeños productores agropecuarios, deudores del Icetex) salían de inmediato. Ese plazo venció en octubre de 2022. Hoy rige la regla permanente del artículo 13 de la Ley 1266, tal como la modificó la Ley 2157.
 
 **¿Me tienen que avisar antes de reportarme?**
 
@@ -501,7 +501,7 @@ Te reportaron por una deuda que no es tuya: qué hacer, qué debe hacer la entid
 
 **¿Tengo que pagar la deuda mientras se resuelve?**
 
-Con la Ley 2573, desde noviembre de 2026, la entidad debe suspender el cobro —intereses y gastos de cobranza incluidos— desde que le informas la suplantación; si no denuncias dentro del plazo, puede reanudarlo. El escrito pide eliminar el reporte, marcar la leyenda «Víctima de Falsedad Personal» y cotejar los documentos en diez días hábiles.
+Con la Ley 2573, desde noviembre de 2026, la entidad debe suspender el cobro (intereses y gastos de cobranza incluidos) desde que le informas la suplantación; si no denuncias dentro del plazo, puede reanudarlo. El escrito pide eliminar el reporte, marcar la leyenda «Víctima de Falsedad Personal» y cotejar los documentos en diez días hábiles.
 
 **¿Necesito la denuncia antes de reclamar?**
 
@@ -905,7 +905,7 @@ Antes de arrendar, sepa a quién: estudio del arrendatario en minutos por $29.90
 
 **¿Qué es el estudio de riesgo de arrendamiento?**
 
-Un análisis de los documentos de quien le pide el inmueble y de su codeudor —certificados laborales o de ingresos, extractos, declaración de renta, cédula— que entrega un veredicto con puntaje, la exposición estimada si el contrato termina en restitución, los hallazgos con su cita textual y las condiciones concretas para arrendar.
+Un análisis de los documentos de quien le pide el inmueble y de su codeudor (certificados laborales o de ingresos, extractos, declaración de renta, cédula) que entrega un veredicto con puntaje, la exposición estimada si el contrato termina en restitución, los hallazgos con su cita textual y las condiciones concretas para arrendar.
 
 **¿Cuánto cuesta?**
 
@@ -993,7 +993,7 @@ Una anotación no desaparece del folio: se cancela con otra anotación posterior
 
 **¿Qué es la falsa tradición?**
 
-Es la anotación de un título que no transfiere el dominio pleno, como la venta de derechos y acciones, la venta de cosa ajena o la posesión inscrita. Quien figura ahí no es dueño con título pleno, así que no puede transferir lo que no tiene. No siempre es insalvable —existe el proceso de saneamiento de la Ley 1561 de 2012—, pero es lo más grave que puede traer un folio para quien va a comprar.
+Es la anotación de un título que no transfiere el dominio pleno, como la venta de derechos y acciones, la venta de cosa ajena o la posesión inscrita. Quien figura ahí no es dueño con título pleno, así que no puede transferir lo que no tiene. No siempre es insalvable (existe el proceso de saneamiento de la Ley 1561 de 2012), pero es lo más grave que puede traer un folio para quien va a comprar.
 
 **¿Esto reemplaza un estudio de títulos con abogado?**
 
@@ -1055,7 +1055,7 @@ Calcula tu renta (formulario 210) con importador de la exógena DIAN, y la reten
 
 **¿Qué calcula exactamente la Calculadora Tributaria?**
 
-El impuesto de renta de personas naturales (formulario 210) con todas sus cédulas —trabajo, capital, no laborales, pensiones, dividendos y ganancias ocasionales—, la retención en la fuente mensual de salarios y la de honorarios y servicios. Puede prellenar la declaración con el archivo de exógena de la DIAN.
+El impuesto de renta de personas naturales (formulario 210) con todas sus cédulas (trabajo, capital, no laborales, pensiones, dividendos y ganancias ocasionales), la retención en la fuente mensual de salarios y la de honorarios y servicios. Puede prellenar la declaración con el archivo de exógena de la DIAN.
 
 **¿Cuánto cuesta?**
 
@@ -1161,7 +1161,7 @@ Las autoridades tienen hasta 15 días hábiles para peticiones generales, 10 dí
 
 **¿Qué son las calculadoras legales?**
 
-Herramientas que calculan al instante tu liquidación laboral (prestaciones, horas extra, recargos e indemnización), tu impuesto de renta —que puedes prellenar con tu exógena de la DIAN— y tus retenciones, o los gastos notariales y de registro de una escritura, sucesión o hipoteca. Recibes el resultado desglosado en pantalla, en PDF y en tu correo, y puedes editar el cálculo sin pagar de nuevo.
+Herramientas que calculan al instante tu liquidación laboral (prestaciones, horas extra, recargos e indemnización), tu impuesto de renta (que puedes prellenar con tu exógena de la DIAN) y tus retenciones, o los gastos notariales y de registro de una escritura, sucesión o hipoteca. Recibes el resultado desglosado en pantalla, en PDF y en tu correo, y puedes editar el cálculo sin pagar de nuevo.
 
 **¿Qué es el estudio de riesgo de arrendamiento?**
 

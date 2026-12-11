@@ -5,3 +5,8 @@ partials/
 reels/*.py
 reels/.gitignore
 docs/
+
+# Herramientas locales de diseño (no se publican)
+.claude/
+.hallmark/
+.impeccable/
