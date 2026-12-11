@@ -9,6 +9,10 @@
 (function () {
   var d = document.documentElement;
   d.classList.add("js");
+  // El alba (main.js §5): el héroe nace en el campo y se vuelve papel al bajar.
+  // Solo con movimiento permitido, y antes del primer paint para que el menú
+  // nazca del color del héroe.
+  try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("alba"); } catch (e) {}
   var theme = "light";
   try { if (localStorage.getItem("tcl_theme") === "dark") theme = "dark"; } catch (e) {}
   d.setAttribute("data-theme", theme);

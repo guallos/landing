@@ -1,10 +1,10 @@
 /* Hallmark · shape: Expediente, one system and a composition per family · genre: editorial · theme: custom · redesign: full · job: buy · idea: "your problem, told in your own words, becomes a writ with legal form; the page is that translation" · vibe: "serious, clear, accessible legal writing"
- * paper: oklch(97.8% 0.005 170) · accent: oklch(84% 0.15 182) · display: Plus Jakarta Sans 300 (brand) · body: Plus Jakarta Sans 400 · law: Newsreader 400 and Newsreader Display 300 · hero: servicio, the writ's cover beside the person's own sentence on the field; calculadora, the result ledger; guía, a paper title over its particulars; nosotros, a letter · nav: one line on paper, the logo on its white plate, one action · footer: columns over a legal row that holds the theme switch · imagery: the product, built (the writ and the ledger) · signature: the person's sentence set beside the writ it becomes
+ * paper: oklch(97.8% 0.005 170) · accent: oklch(84% 0.15 182) · display: Plus Jakarta Sans 300 (brand) · body: Plus Jakarta Sans 400 · law: Newsreader 400 and Newsreader Display 300 · hero: servicio, the writ's cover beside the person's own sentence on the field; calculadora, the result ledger; guía, a paper title over its particulars; nosotros, a letter · nav: one line, the name set large in type, one action; on the field pages it starts in the field and turns to paper with the alba · footer: columns over a legal row that holds the theme switch · imagery: the product, built (the writ and the ledger) · signature: the person's sentence set beside the writ it becomes
  * axes: light/grotesk-light/chromatic-cyan · posture: field and paper bands · contrast: pass · fold: pass · copy: verbatim words, dashes and middle dots reworded · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, a teal field could be any fintech; the writ set in Newsreader beside the person's sentence carries the identity, and the cyan is kept to the one action */
 /* Hallmark · brand: Plus Jakarta Sans is the owner's brand face (chosen 2026-12-07 for app, pitches and landings), kept although the default list bans it */
 /* Hallmark · waive 84 · a real generated writ carries a client's private data · the writ is built from each page's own illustrative example */
-/* Hallmark · kept: the dashes in TyC and PP stay, the owner's legal text is verbatim by the owner's word; the plate behind the logo stays #fff, the logo PNGs carry an opaque white ground (7b open, answered) */
+/* Hallmark · kept: the dashes in TyC and PP stay, the owner's legal text is verbatim by the owner's word; the brand is set in type, «Justiexpress | Tu Caso Legal» in the brand face, live text so it stays sharp at every size (the raster logo blurred when enlarged) */
 /* Hallmark · waive 38iii · .catalog__group h3 span is the group's count, not a word of the head · a count set muted beside its label */
 /* Hallmark · dropped 197 section kickers (§ 0X), the hero marquee, the wax seal and fake text lines, 4 testimonial blocks and the "+2.000" counts · 54, 67 and 46a name them, and the owner retired "+2.000" in the app on 2026-10-24 */
 /* Hallmark · reworded " · " separators to ", " or ": " in h3s, chips and small print · 63 names them; the handoff lists each line */
@@ -31,7 +31,6 @@
   --accent-hover: oklch(89% 0.12 182);
   --accent-ink: oklch(22% 0.04 190);
   --warn: oklch(50% 0.12 40);
-  --plate: #fff;
   --sheet: oklch(98.6% 0.004 170);
   --sheet-ink: oklch(21% 0.025 190);
   --sheet-muted: oklch(46% 0.02 188);
@@ -45,6 +44,7 @@
 
   /* semantic, rebound inside the field */
   --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
@@ -191,39 +191,38 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .link-arrow:hover { text-decoration-thickness: 2px; }
 
 /* ═══ 5. Nav ══════════════════════════════════════════════════════ */
-.nav { position: sticky; top: 0; z-index: 300; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.nav { position: sticky; top: 0; z-index: 300; background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
 .nav__bar { display: flex; align-items: center; gap: 20px; min-height: var(--nav-h); }
-.nav__brand, .footer__brand picture { display: inline-flex; flex: none; padding: 4px 8px; background: var(--plate); border-radius: 3px; }
-.nav__brand img { width: 74px; height: auto; }
-.nav__brand:focus-visible { outline-offset: 4px; }
+.nav__brand { flex: none; color: var(--color-ink); text-decoration: none; }
+.nav__brand:focus-visible { outline-offset: 6px; }
 .nav__main { flex: 1; min-width: 0; }
 .nav__links { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.nav__link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 2px; background: none; color: var(--ink-2); font-size: var(--text-sm); text-decoration: none; cursor: pointer; transition: color var(--dur-short) var(--ease), background-color var(--dur-short) var(--ease); }
-.nav__link:hover { color: var(--ink); background: var(--paper-2); }
-.nav__link[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 8px; }
+.nav__link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 2px; background: none; color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; cursor: pointer; transition: color var(--dur-short) var(--ease), background-color var(--dur-short) var(--ease); }
+.nav__link:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.nav__link[aria-current="page"] { color: var(--color-ink); text-decoration: underline; text-underline-offset: 8px; }
 .nav__chev { width: 14px; height: 14px; transition: transform var(--dur-short) var(--ease); }
 .nav__link[aria-expanded="true"] .nav__chev { transform: rotate(180deg); }
 .nav__menu { position: relative; }
-.nav__pop { position: absolute; top: calc(100% + 10px); left: -8px; z-index: 10; display: none; min-width: 300px; margin: 0; padding: 8px; list-style: none; background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; box-shadow: var(--shadow-pop); }
+.nav__pop { position: absolute; top: calc(100% + 10px); left: -8px; z-index: 10; display: none; min-width: 300px; margin: 0; padding: 8px; list-style: none; background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: 3px; box-shadow: var(--shadow-pop); }
 .nav__menu.is-open .nav__pop { display: block; }
 html:not(.js) .nav__menu:hover .nav__pop, html:not(.js) .nav__menu:focus-within .nav__pop { display: block; }
-.nav__pop a { display: grid; gap: 4px; padding: 12px 12px; border-radius: 2px; color: var(--ink); text-decoration: none; transition: background-color var(--dur-short) var(--ease); }
-.nav__pop a:hover { background: var(--paper-2); }
+.nav__pop a { display: grid; gap: 4px; padding: 12px 12px; border-radius: 2px; color: var(--color-ink); text-decoration: none; transition: background-color var(--dur-short) var(--ease); }
+.nav__pop a:hover { background: var(--color-paper-2); }
 .nav__pop strong { font-size: var(--text-sm); }
-.nav__pop span { font-size: var(--text-xs); color: var(--muted); }
-.nav__pop-pitch { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.nav__pop span { font-size: var(--text-xs); color: var(--color-muted); }
+.nav__pop-pitch { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--color-rule); }
 .nav__actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.nav__burger { display: none; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--rule-strong); border-radius: 2px; background: transparent; color: var(--ink); font-size: var(--text-sm); cursor: pointer; }
-.nav__burger:hover { border-color: var(--ink); }
-.nav__burger[aria-expanded="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.nav__drawer { display: none; border-top: 1px solid var(--rule); background: var(--paper); }
+.nav__burger { display: none; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--color-rule-strong); border-radius: 2px; background: transparent; color: var(--color-ink); font-size: var(--text-sm); cursor: pointer; }
+.nav__burger:hover { border-color: var(--color-ink); }
+.nav__burger[aria-expanded="true"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+.nav__drawer { display: none; border-top: 1px solid var(--color-rule); background: var(--color-paper); }
 .nav__drawer.is-open { display: block; }
 .nav__drawer-in { max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; padding-block: 12px 28px; }
-.nav__group { margin-top: 20px; font-size: var(--text-xs); color: var(--muted); }
+.nav__group { margin-top: 20px; font-size: var(--text-xs); color: var(--color-muted); }
 .nav__group:first-child { margin-top: 4px; }
 .nav__drawer ul { list-style: none; margin: 8px 0 0; padding: 0; }
-.nav__drawer li a { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink); font-size: 1.1875rem; font-weight: 300; text-decoration: none; }
-.nav__drawer li a:hover { color: var(--link); }
+.nav__drawer li a { display: block; padding: 12px 0; border-bottom: 1px solid var(--color-rule); color: var(--color-ink); font-size: 1.1875rem; font-weight: 300; text-decoration: none; }
+.nav__drawer li a:hover { color: var(--color-link); }
 .nav__drawer .btn { width: 100%; margin-top: 24px; }
 @media (max-width: 1080px) {
   .nav__main { display: none; }
@@ -231,7 +230,22 @@ html:not(.js) .nav__menu:hover .nav__pop, html:not(.js) .nav__menu:focus-within 
   html:not(.js) .nav__drawer { display: block; }
 }
 @media (min-width: 1081px) { .nav__drawer, .nav__drawer.is-open { display: none; } }
-@media (max-width: 480px) { .nav__go { display: none; } }
+@media (max-width: 639px) { .nav__go { display: none; } }
+@media (min-width: 1081px) { :root { --nav-h: 72px; } }
+
+/* ═══ 5b. La marca ════════════════════════════════════════════════
+   The name set in the brand face, as live text: sharp at every size and
+   density, and it follows the theme and the alba through currentColor.
+   «Justiexpress» leads in 400; «Tu Caso Legal» answers in 300, a tone down. */
+.marca { display: inline-flex; align-items: center; gap: 0 0.55em; font-family: var(--font-display); font-size: clamp(16px, 4.9vw, 21px); font-weight: 400; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.marca__producto { font-weight: 300; color: var(--color-ink-2); }
+.marca__linea { flex: none; width: 1px; height: 1.15em; background: var(--color-rule-strong); }
+@media (min-width: 1081px) { .nav__brand { font-size: 19px; } }
+@media (min-width: 1280px) { .nav__brand { font-size: 22px; } }
+/* In the footer the name fills its own column, never wider: sized by the column (cqi), with a vw fallback */
+.footer__brand { container-type: inline-size; }
+.marca--pie { font-size: clamp(19px, 3.5vw + 9px, 30px); font-size: clamp(19px, 7.4cqi, 30px); color: var(--ink); }
+@media (forced-colors: active) { .marca__linea { background: CanvasText; } }
 
 /* ═══ 6. Crumbs ═══════════════════════════════════════════════════ */
 .crumbs { padding-top: 20px; font-size: var(--text-xs); color: var(--muted); }
@@ -328,6 +342,39 @@ body:is([data-familia="servicio"], [data-familia="calculadora"]) .crumbs a:focus
 .sheet__row--total b { width: 100%; font-family: var(--font-cifra); font-weight: 300; font-size: clamp(2.25rem, 1.7rem + 1.8vw, 3.25rem); line-height: 1; letter-spacing: -0.01em; }
 .sheet__note { margin-top: 12px; font-family: var(--font-body); font-size: var(--text-xs); color: var(--sheet-muted); }
 @keyframes subir { from { opacity: 0; transform: translateY(28px); } }
+
+/* ═══ 7b. El alba ═════════════════════════════════════════════════
+   On the field pages (inicio, servicio, calculadora) the hero opens in the
+   field and, as the visitor scrolls, a paper disc grows from behind the writ
+   until the field is paper and the page runs on without a seam: the case
+   comes to light. main.js (§5) wraps crumbs, hero and the facts band in .alba__escena, pins it
+   when it fits the screen and writes --q (0 field, 1 paper) and --rr (the
+   disc's radius). theme.js adds .alba only when motion is allowed, before the
+   first paint; without it, or without JS, the page stays as it was. */
+.alba :is([data-familia="inicio"], [data-familia="servicio"], [data-familia="calculadora"]) :is(.nav, .alba__escena, .crumbs, .hero--inicio, .hero--servicio, .hero--calculadora, .alba__escena .hero__copy > *, .alba__escena .note, .alba__escena .ficha-banda, .alba__escena .facts > li, .alba__escena .ficha__item) {
+  --alba: calc(var(--q, 0) * 100%);
+  --color-paper: color-mix(in oklch, var(--field), var(--paper) var(--alba));
+  --color-paper-2: color-mix(in oklch, var(--field-2), var(--paper-2) var(--alba));
+  --color-ink: color-mix(in oklch, var(--field-ink), var(--ink) var(--alba));
+  --color-ink-2: color-mix(in oklch, var(--field-ink), var(--ink-2) var(--alba));
+  --color-muted: color-mix(in oklch, var(--field-muted), var(--muted) var(--alba));
+  --color-rule: color-mix(in oklch, var(--field-rule), var(--rule) var(--alba));
+  --color-rule-strong: color-mix(in oklch, var(--field-muted), var(--rule-strong) var(--alba));
+  --color-link: color-mix(in oklch, var(--accent), var(--link) var(--alba));
+  --color-focus: var(--color-link);
+}
+.alba :is([data-familia="inicio"], [data-familia="servicio"], [data-familia="calculadora"]) .nav { border-bottom-color: color-mix(in oklch, var(--field), var(--rule) var(--alba)); }
+.alba :is([data-familia="inicio"], [data-familia="servicio"], [data-familia="calculadora"]) .nav:not(.is-papel) { --btn-bg: var(--accent); --btn-bg-hover: var(--accent-hover); --btn-ink: var(--accent-ink); }
+.alba body:is([data-familia="servicio"], [data-familia="calculadora"]) .crumbs { --rule-strong: var(--color-rule); color: var(--color-muted); }
+.alba body:is([data-familia="servicio"], [data-familia="calculadora"]) .crumbs [aria-current],
+.alba body:is([data-familia="servicio"], [data-familia="calculadora"]) .crumbs a:hover { color: var(--color-ink); }
+.alba__escena { position: relative; isolation: isolate; overflow: clip; background: var(--field); }
+.alba__escena.is-fija { position: sticky; top: var(--nav-h); }
+.alba__disco { position: absolute; inset: 0; z-index: 0; background: var(--paper); clip-path: circle(var(--rr, 0px) at var(--ox, 50%) var(--oy, 50%)); pointer-events: none; }
+.alba__escena > :not(.alba__disco) { position: relative; z-index: 1; }
+.alba__escena > :is(.hero, .ficha-banda) { background: transparent; }
+body:is([data-familia="servicio"], [data-familia="calculadora"]) .alba__escena > .crumbs { background: transparent; box-shadow: none; clip-path: none; }
+@media print { .alba__pista { height: auto !important; } .alba__escena { position: static; overflow: visible; } .alba__disco { display: none; } }
 @keyframes aparecer { from { opacity: 0; transform: translateX(-12px); } }
 
 /* ═══ 8. Hero, per family ═════════════════════════════════════════ */
@@ -781,8 +828,7 @@ main > .section:has(> .wrap > .law) {
 .footer__brand { grid-column: 1 / -1; }
 .footer__col:nth-of-type(3) { grid-column: 1 / -1; }
 @media (max-width: 419px) { .footer__grid { grid-template-columns: minmax(0, 1fr); } }
-.footer__brand img { width: 83px; height: auto; }
-.footer__brand p { margin-top: 20px; max-width: 38ch; }
+.footer__brand p { margin-top: 28px; max-width: 38ch; }
 .footer__social { list-style: none; padding: 0; margin-top: 20px; display: flex; flex-wrap: wrap; gap: 4px; margin-left: -12px; }
 .footer__social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 2px; color: var(--ink-2); transition: color var(--dur-short) var(--ease), background-color var(--dur-short) var(--ease); }
 .footer__social a:hover { color: var(--ink); background: var(--paper-3); }

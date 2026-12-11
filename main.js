@@ -262,3 +262,133 @@
   medir();
   pintar();
 })();
+
+/* ── 5. EL ALBA: EL CAMPO DEL HÉROE SE VUELVE PAPEL AL BAJAR ──────────
+   Solo en las páginas de campo (inicio, servicio, calculadora) y si theme.js
+   marcó <html class="alba"> (movimiento permitido). Mete migas y héroe en
+   .alba__escena (con la franja de datos), la fija mientras cabe en pantalla y, con el scroll, hace
+   crecer un disco de papel desde detrás del escrito (--rr) mientras los
+   colores del héroe y del menú pasan del campo al papel (--q). Sin JS, el
+   héroe se queda en el campo, como siempre. */
+(function () {
+  var d = document.documentElement;
+  if (!d.classList.contains('alba')) return;
+  var hero = document.querySelector('.hero--inicio, .hero--servicio, .hero--calculadora');
+  if (!hero || !hero.parentNode) return;
+  var nav = document.getElementById('nav');
+  var migas = hero.previousElementSibling;
+  if (!migas || !migas.classList.contains('crumbs')) migas = null;
+  var banda = hero.nextElementSibling;
+  if (!banda || !banda.classList.contains('ficha-banda')) banda = null;
+
+  var pista = document.createElement('div');
+  var escena = document.createElement('div');
+  var disco = document.createElement('span');
+  pista.className = 'alba__pista';
+  escena.className = 'alba__escena';
+  disco.className = 'alba__disco';
+  disco.setAttribute('aria-hidden', 'true');
+  hero.parentNode.insertBefore(pista, migas || hero);
+  pista.appendChild(escena);
+  escena.appendChild(disco);
+  if (migas) escena.appendChild(migas);
+  escena.appendChild(hero);
+  if (banda) escena.appendChild(banda);
+
+  var hoja = hero.querySelector('.doc-stage .sheet') || hero.querySelector('.doc-stage');
+  // Cada bloque de texto cambia de color cuando el disco lo alcanza, no antes.
+  // Pieza por pieza (título, entrada, botones, nota, cada dato de la franja),
+  // para que ninguna quede clara sobre papel ni oscura sobre el campo.
+  var zonas = [];
+  var piezas = [migas, hero.querySelector('.doc-stage .note')];
+  [].push.apply(piezas, hero.querySelectorAll('.hero__copy > *'));
+  if (banda) [].push.apply(piezas, banda.querySelectorAll('.facts > li, .ficha__item'));
+  piezas.forEach(function (el) { if (el) zonas.push({ el: el, cerca: 0, lejos: 1 }); });
+  var navH = 64, dist = 1, tope = 0, ox = 0, oy = 0, ancho = 0, r0 = 0, R = 1, ultimo = -1, pendiente = false;
+
+  function suave(a, b, x) {
+    var t = (x - a) / (b - a);
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    return t * t * (3 - 2 * t);
+  }
+  function hasta(x, y) { return Math.sqrt((x - ox) * (x - ox) + (y - oy) * (y - oy)); }
+  // Distancias del origen del disco al punto más cercano y al más lejano de un rectángulo.
+  function tramo(l, t, r, b) {
+    var cx = ox < l ? l : ox > r ? r : ox, cy = oy < t ? t : oy > b ? b : oy;
+    return [hasta(cx, cy), Math.max(hasta(l, t), hasta(r, t), hasta(l, b), hasta(r, b))];
+  }
+  function medir() {
+    navH = nav ? nav.offsetHeight : 64;
+    var alto = escena.offsetHeight;
+    var vh = window.innerHeight;
+    // Se fija solo si el héroe (con sus migas) cabe; la franja de datos puede
+    // quedar debajo. En el celular la escena corre con la página.
+    var cabe = hero.offsetHeight + (migas ? migas.offsetHeight : 0);
+    var fija = cabe <= vh - navH && window.innerWidth >= 900 ? Math.round(vh * 0.6) : 0;
+    pista.style.height = fija ? (alto + fija) + 'px' : '';
+    escena.classList.toggle('is-fija', !!fija);
+    dist = fija || Math.max(240, alto * 0.55);
+    // La pista no se mueve al fijar la escena: de ella sale el punto de partida.
+    tope = pista.getBoundingClientRect().top + window.scrollY;
+    var eb = escena.getBoundingClientRect();
+    ancho = eb.width;
+    ox = eb.width / 2; oy = eb.height / 2; r0 = 0;
+    if (hoja) {
+      var hb = hoja.getBoundingClientRect();
+      ox = hb.left + hb.width / 2 - eb.left;
+      oy = hb.top + hb.height / 2 - eb.top;
+      r0 = Math.min(hb.width, hb.height) / 2;
+    }
+    R = 2 + tramo(0, 0, eb.width, eb.height)[1];
+    zonas.forEach(function (z) {
+      var zb = z.el.getBoundingClientRect();
+      var d = tramo(zb.left - eb.left, zb.top - eb.top, zb.right - eb.left, zb.bottom - eb.top);
+      z.cerca = d[0]; z.lejos = Math.max(d[1], d[0] + 1);
+    });
+    escena.style.setProperty('--ox', ox.toFixed(1) + 'px');
+    escena.style.setProperty('--oy', oy.toFixed(1) + 'px');
+    ultimo = -1;
+    pintar();
+  }
+  function pintar() {
+    pendiente = false;
+    var subido = window.scrollY + navH - tope;
+    // 2 px de holgura: el borde del menú no cae en un píxel entero.
+    var p = (subido - 2) / dist;
+    p = p < 0 ? 0 : p > 1 ? 1 : p;
+    if (p === ultimo) return;
+    ultimo = p;
+    var e = p * p * (3 - 2 * p);
+    var rr = p === 0 ? 0 : r0 + (R - r0) * e;
+    // En reposo no hay disco: el escrito entra con su propia animación.
+    escena.style.setProperty('--rr', rr.toFixed(1) + 'px');
+    escena.style.setProperty('--q', e.toFixed(3));
+    // El bloque cambia cuando el disco ya cubre casi todo su ancho.
+    zonas.forEach(function (z) {
+      var t = z.lejos - z.cerca;
+      z.el.style.setProperty('--q', suave(z.cerca + 0.45 * t, z.lejos - 0.05 * t, rr).toFixed(3));
+    });
+    if (nav) {
+      // El borde de arriba de lo visible, en coordenadas de la escena.
+      var y = escena.classList.contains('is-fija') ? 0 : Math.max(0, subido);
+      var d = tramo(0, y - 1, ancho, y);
+      var qn = p === 1 ? 1 : suave(d[0], d[1], rr);
+      nav.style.setProperty('--q', qn.toFixed(3));
+      nav.classList.toggle('is-papel', qn > 0.5);
+    }
+  }
+  function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }
+  var remedir = false;
+  function pedirMedida() {
+    if (remedir) return;
+    remedir = true;
+    requestAnimationFrame(function () { remedir = false; medir(); });
+  }
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedirMedida);
+  addEventListener('load', pedirMedida);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pedirMedida);
+  // El escrito entra con una animación de 600 ms: se vuelve a medir al acabar.
+  setTimeout(pedirMedida, 900);
+  medir();
+})();

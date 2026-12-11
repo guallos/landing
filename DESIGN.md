@@ -16,7 +16,7 @@ Nunca una tercera familia. Nunca monoespaciada como disfraz.
 - **Papel** (`--paper`, `--paper-2`, `--paper-3`): mineral frío, casi blanco. Es la superficie de lectura.
 - **Campo** (`--field`): verde petróleo profundo. Es la banda donde vive la acción: hero de servicio, calculadora e inicio, la banda de la ficha, el bloque de la ley y el cierre. Dentro del campo los tokens `--color-*` se reasignan solos.
 - **Acento** (`--accent`, cian): **solo** la acción principal sobre el campo y su foco. Sobre papel, el botón principal es campo y el texto va en `--field-ink`.
-- **Placa** (`--plate`, `#fff`): solo detrás del logo, cuyo PNG trae fondo blanco opaco.
+- **Marca escrita**: «Justiexpress | Tu Caso Legal» en texto, no en imagen (el PNG se pixelaba al agrandarlo): el nombre en Jakarta 400, una línea fina y «Tu Caso Legal» en 300 un tono abajo. Sigue el color del tema y del alba.
 - Oscuro: `[data-theme="dark"]` redefine papel, tinta y hoja; el campo sigue igual. `theme.js` lo aplica desde `localStorage.tcl_theme`.
 
 ## Escala
