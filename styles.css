@@ -180,8 +180,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn--sm { min-height: 40px; padding: 0 16px; font-size: var(--text-sm); }
 .btn--primary { background: var(--btn-bg); color: var(--btn-ink); }
 .btn--primary:hover { background: var(--btn-bg-hover); }
-.btn--ghost, .btn--ink, .btn--line { background: transparent; color: var(--color-ink); border-color: var(--color-rule-strong); }
-.btn--ghost:hover, .btn--ink:hover, .btn--line:hover { border-color: var(--color-ink); background: color-mix(in oklab, var(--color-ink) 7%, transparent); }
+.btn--ghost, .btn--line { background: transparent; color: var(--color-ink); border-color: var(--color-rule-strong); }
+.btn--ghost:hover, .btn--line:hover { border-color: var(--color-ink); background: color-mix(in oklab, var(--color-ink) 7%, transparent); }
 .btn:active { transform: translateY(1px); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }

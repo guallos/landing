@@ -46,7 +46,7 @@ Justiexpress (marca de la app: Tu Caso Legal) convierte el caso que la persona c
 ## Evidence on Hand
 
 - Hechos reales: más de 100 plantillas (103 documentos), 5 calculadoras y herramientas, precios fijos, atención 24/7 y cobertura en todo Colombia.
-- Videos propios en la sección de reels (YouTube y MP4).
+- Videos propios: la sección de reels se retiró de la portada en el rediseño de dic 2026 (el dueño nunca quedó convencido); los MP4 quedaron archivados fuera del repo, en `../_archivo-landing/reels/`.
 - **No hay** testimonios verificados para publicar, ni conteo de clientes: el dueño retiró «+2.000» de la app el 2026-10-24. No inventar cifras, opiniones ni logos.
 
 ## Product Principles

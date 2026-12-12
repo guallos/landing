@@ -6,6 +6,7 @@
    2d. Índice lateral de las guías (resalta la parte que se lee)
    3. Barra de acción móvil (la acción del hero, siempre a mano)
    4. La órbita de «Cómo funciona» (los pasos se recorren con el scroll)
+   5. El alba (el héroe pasa de oscuro a claro al bajar)
 
    Nada de lo visible depende de este archivo: si falla, la página
    se lee completa (ver reglas en styles.css).

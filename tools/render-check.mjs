@@ -75,7 +75,7 @@ for (const bn of browsers) {
       // genera scroll pero sí esconde texto. Se excluyen los carriles horizontales.
       if (vp.width < 500) {
         const cut = await page.evaluate(() => [...document.querySelectorAll('main *')].filter(e => {
-          if (e.closest('.marquee, .reels-rail, .catnav ul, .compare-wrap, .quotes, .doc-stage, .hero-fx')) return false;
+          if (e.closest('.catnav ul, .compare-wrap, .doc-stage')) return false;
           const r = e.getBoundingClientRect(); return r.width > 0 && r.right > innerWidth + 1;
         }).slice(0, 3).map(e => (e.className || e.tagName).toString().slice(0, 40))).catch(() => []);
         if (cut.length) errs.push('contenido recortado a la derecha: ' + cut.join(', '));
