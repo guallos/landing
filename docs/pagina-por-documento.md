@@ -229,6 +229,13 @@ tránsito › página).
   art. 12 (comparecencia a distancia); **C-038 de 2020** (relatoría abierta: el
   *resuelve* declara inexequible el par. 1 del art. 8, la solidaridad del
   propietario con el conductor).
+- **«Yo no conducía», completo (22-dic-2026):** la C-038 no basta sola. El art. 10
+  de la **Ley 2161 de 2021** le puso deberes propios al dueño, y la **C-321 de 2022**
+  (relatoría abierta, decisión y párrafos 278 a 300) los separó en dos: por velocidad,
+  semáforo en rojo o lugares y horarios (pico y placa) hay que **probarle la culpa**;
+  por **SOAT o revisión vencidos** responde, salvo que los tuviera al día o ya hubiera
+  transferido el vehículo. Está en el hub, en `/impugnar-comparendo/` y en las tres
+  ciudades: **toda página que cite la C-038 debe decir también esto.**
 - ⚠️ **Corrección a la página 6:** decía «seis días hábiles adicionales» (art. 137)
   para la fotomulta. La ley especial, el art. 8 de la Ley 1843, da **11 días hábiles
   desde el recibo**; la página ahora dice los dos. El generador de la app ya usaba 11.

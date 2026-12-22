@@ -569,7 +569,7 @@ Radicar el reclamo ante la entidad y las centrales es gratis y no exige abogado.
 
 ### Multas de tránsito: comparendo y fotomulta
 
-Página: https://www.justiexpress.com/multas-de-transito/ · Revisada: 2026-11-07
+Página: https://www.justiexpress.com/multas-de-transito/ · Revisada: 2026-12-22
 
 Te llegó un comparendo o una fotomulta: cómo consultarlo en el SIMIT, plazos, descuentos del 50 % y 75 % y cómo impugnarlo. Escrito listo por $19.900 COP.
 
@@ -595,7 +595,7 @@ El proceso sigue sin ti. Según el artículo 136, si no compareces sin justa cau
 
 **¿Me pueden multar por un carro que ya vendí?**
 
-La fotomulta se envía al último propietario registrado (artículo 137 de la Ley 769 de 2002), así que si el traspaso no quedó inscrito el comparendo llega a tu nombre. Pero las multas no pueden imponerse a persona distinta de quien cometió la infracción (parágrafo 1 del artículo 129), y la Corte Constitucional declaró inexequible, en la Sentencia C-038 de 2020, que el propietario responda solidariamente con el conductor. Guarda el contrato de compraventa o el traspaso: es la prueba que se anexa.
+La fotomulta se envía al último propietario registrado (artículo 137 de la Ley 769 de 2002), así que si el traspaso no quedó inscrito el comparendo llega a tu nombre. Pero las multas no pueden imponerse a persona distinta de quien cometió la infracción (parágrafo 1 del artículo 129), y la Corte Constitucional declaró inexequible, en la Sentencia C-038 de 2020, que el propietario responda solidariamente con el conductor. Por exceso de velocidad, semáforo en rojo o pico y placa, al dueño solo lo pueden sancionar si se prueba que tuvo culpa (Sentencia C-321 de 2022); por SOAT o revisión técnico-mecánica vencidos, tendrás que probar que ya habías hecho el traspaso. Guarda el contrato de compraventa o el traspaso: es la prueba que se anexa.
 
 **¿Necesito abogado para responder una multa de tránsito?**
 
@@ -607,7 +607,7 @@ Consultar en el SIMIT o presentarte ante la autoridad no tiene intermediario: lo
 
 ### Cómo impugnar un comparendo o fotomulta
 
-Página: https://www.justiexpress.com/impugnar-comparendo/ · Revisada: 2026-11-07
+Página: https://www.justiexpress.com/impugnar-comparendo/ · Revisada: 2026-12-22
 
 Cómo impugnar un comparendo o una fotomulta en Colombia: rechazarlo, pedir audiencia pública y qué alegar según la ley. Escrito listo por $19.900 COP.
 
@@ -621,7 +621,7 @@ No. Los descuentos del artículo 136 de la Ley 769 de 2002 aplican solo si el in
 
 **¿Me pueden multar por una fotomulta si yo no conducía?**
 
-El parágrafo 1 del artículo 129 de la Ley 769 de 2002 dispone que las multas no podrán ser impuestas a persona distinta de quien cometió la infracción. La Corte Constitucional, en la Sentencia C-530 de 2003, declaró inexequible el aparte que permitía sancionar al propietario registrado por no comparecer.
+Por exceso de velocidad, semáforo en rojo o pico y placa, solo si en el proceso se prueba que tuviste culpa como dueño: así lo precisó la Corte Constitucional en la Sentencia C-321 de 2022. El parágrafo 1 del artículo 129 de la Ley 769 de 2002 dispone que las multas no podrán ser impuestas a persona distinta de quien cometió la infracción, y la Sentencia C-530 de 2003 declaró inexequible el aparte que permitía sancionar al propietario registrado por no comparecer. Por SOAT o revisión técnico-mecánica vencidos sí responde el dueño, salvo que los tuviera al día o ya hubiera hecho el traspaso.
 
 **¿Qué pasa si nunca me notificaron el comparendo?**
 
