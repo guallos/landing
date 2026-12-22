@@ -683,7 +683,7 @@ Radicar la solicitud es gratis y no exige abogado. En Justiexpress, la redacció
 
 ### Fotomultas en Medellín: consultar e impugnar
 
-Página: https://www.justiexpress.com/fotomultas-medellin/ · Revisada: 2026-12-03
+Página: https://www.justiexpress.com/fotomultas-medellin/ · Revisada: 2026-12-22
 
 ¿Te llegó una fotomulta en Medellín? Cómo consultarla en Movilidad en Línea, pedir la audiencia virtual en 11 días hábiles y armar tu escrito por $19.900.
 
@@ -710,6 +710,10 @@ Según la Secretaría de Movilidad, son 40 cámaras que rotan por 70 puntos de l
 **¿La cámara me puso la multa sin que nadie la revisara?**
 
 No. La Secretaría de Movilidad de Medellín explica que las cámaras de fotodetección no ponen multas ni comparendos: recogen videos, fotografías y datos, y cada captura es validada y firmada por un agente de tránsito. Lo que el agente validó es lo que se discute en la audiencia: quién conducía, si la zona estaba señalizada o si el equipo estaba autorizado.
+
+**¿Me van a anular la fotomulta por la investigación de la Superintendencia de Transporte?**
+
+Nadie puede prometerlo. El 19 de mayo de 2026 la Superintendencia de Transporte abrió una investigación y formuló cargos contra la Secretaría de Movilidad de Medellín por fotocomparendos impuestos entre el 10 de diciembre de 2018 y el 28 de abril de 2020 (Resolución 7091 de 2026), y abrir una investigación no anula comparendos. Mientras se decide, la resolución le ordenó al SIMIT dejar suspendidos los de ese periodo que no se han pagado. Si llega una decisión en firme de la Superintendencia sobre equipos sin autorización, el artículo 158A de la Ley 769 obliga a revocar de oficio esas multas dentro de los 30 días hábiles siguientes.
 
 **¿Necesito abogado para impugnar una fotomulta en Medellín?**
 
